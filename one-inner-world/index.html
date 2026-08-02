@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Different languages, one inner world | Daniel Paulus</title>
+<meta name="description" content="Depth psychology and the Vedic tradition describe the same inner events in different languages. Here is the translation, and here is exactly where it fails.">
+<link rel="canonical" href="https://story.danielpaulus.net/one-inner-world">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Daniel Paulus">
+<meta property="og:title" content="Different languages, one inner world">
+<meta property="og:description" content="Depth psychology and the Vedic tradition describe the same inner events in different languages. Here is the translation, and here is exactly where it fails.">
+<meta property="og:url" content="https://story.danielpaulus.net/one-inner-world">
+<meta property="og:image" content="https://story.danielpaulus.net/one-inner-world/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two overlapping circles on paper, with the words one inner world inside the overlap.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2EFEA">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EFEA; --paper-2:#E8E3DA; --ink:#22252A; --coal:#454442;
+  --stone:#D6D3CC; --gold:#9A6B33; --gold-dark:#B7844E; --dark:#1C1A17; --red:#7A2E2E;
+  --ease:cubic-bezier(.22,.61,.36,1); --measure:38rem;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+img{display:block; max-width:100%; height:auto;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--paper); color:var(--coal);
+  font-family:'EB Garamond',Georgia,serif; font-size:19px; line-height:1.68;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif; font-weight:400; color:var(--ink); margin:0; letter-spacing:-.012em;}
+p{margin:0 0 1.15em;}
+p:last-child{margin-bottom:0;}
+a{color:var(--gold);}
+
+/* ---------- paper grain, over every light band ---------- */
+.grain{
+  position:absolute; inset:0; pointer-events:none; z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply; opacity:.5;
+}
+.grain--dark{mix-blend-mode:screen; opacity:.14;}
+
+/* ---------- masthead ---------- */
+.masthead{
+  position:fixed; top:0; left:0; right:0; height:66px; z-index:70;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  padding:0 clamp(16px,3vw,32px);
+  background:var(--dark); border-bottom:1px solid rgba(183,132,78,.3);
+  transform:translateY(-100%); transition:transform .45s var(--ease);
+}
+.masthead.on{transform:none;}
+.wordmark{justify-self:start; line-height:0; display:block;}
+.wordmark img{height:19px; width:auto; opacity:.95;}
+.mast-mid{justify-self:center; font-family:'Source Sans 3',sans-serif; font-size:12px;
+  letter-spacing:.18em; text-transform:uppercase; color:#8C8880; white-space:nowrap;}
+.mast-link{
+  justify-self:end; font-family:'Source Sans 3',sans-serif; font-size:12px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--gold-dark); text-decoration:none;
+  border:1px solid rgba(183,132,78,.45); border-radius:16px; padding:7px 15px;
+  transition:background .25s, color .25s, border-color .25s;
+}
+.mast-link:hover{background:rgba(183,132,78,.16); color:var(--paper); border-color:var(--gold-dark);}
+@media (max-width:720px){ .mast-mid{display:none;} .masthead{height:58px;} .wordmark img{height:16px;} .mast-link{font-size:11px; padding:6px 12px;} }
+
+/* ---------- opening ---------- */
+.opening{
+  position:relative; min-height:100svh; display:grid; place-items:center;
+  text-align:center; padding:14svh clamp(20px,5vw,40px) 16svh; overflow:hidden;
+  background:radial-gradient(72% 56% at 50% 42%, #FFFDF9 0%, var(--paper) 62%, var(--paper-2) 100%);
+}
+.vlakna{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:url('assets/papir.webp') center/cover no-repeat;
+  mix-blend-mode:multiply; opacity:.36;
+}
+.vlakna::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(58% 46% at 50% 46%, rgba(255,253,249,.92) 0%, rgba(255,253,249,.6) 55%, transparent 88%);
+}
+.crest{display:grid; place-items:center; justify-items:center; margin-top:clamp(-14px,-1vh,0px);}
+.crest > *{grid-area:1/1;}
+.mark{z-index:0; width:min(104vmin,940px); height:auto; pointer-events:none;}
+.inside{
+  z-index:2; margin:0; display:grid; justify-items:center; gap:.02em;
+  font-family:'Playfair Display',serif; font-style:italic; color:var(--gold);
+  font-size:clamp(30px,6.4vmin,62px); line-height:1.02; letter-spacing:-.01em;
+}
+.inside .w{display:block; opacity:0; transform:translateY(10px);
+  transition:opacity 1.5s var(--ease), transform 1.5s var(--ease);}
+.opening.on .inside .w1{opacity:1; transform:none; transition-delay:5.4s;}
+.opening.on .inside .w2{opacity:1; transform:none; transition-delay:5.8s;}
+.opening.on .inside .w3{opacity:1; transform:none; transition-delay:6.2s;}
+.above{margin-bottom:clamp(10px,2vh,26px);}
+.mark .obr{fill:none; stroke:var(--gold); stroke-width:1.4; opacity:.4;
+  stroke-dasharray:1; stroke-dashoffset:1;
+  transition:stroke-dashoffset 4.5s var(--ease);}
+.opening.on .mark .obr,.closing.on .mark .obr{stroke-dashoffset:0;}
+.mark .c1{transition-delay:.2s;}
+.mark .c2{transition-delay:1.3s;}
+.mark .lens{fill:var(--gold); stroke:none; opacity:0; transition:opacity 2.4s var(--ease) 4.2s;}
+.opening.on .mark .lens{opacity:.1;}
+.opening-in{max-width:none; width:100%; position:relative; z-index:3;}
+.opening h1{font-size:clamp(28px,4.6vw,56px); line-height:1.06; text-wrap:balance;}
+.opening h1 em{font-style:italic; color:var(--gold);}
+.opening h1 .ln{display:block; opacity:0; transform:translateY(18px);
+  filter:blur(7px);
+  transition:opacity 1.6s var(--ease), transform 1.8s var(--ease), filter 1.8s var(--ease);}
+.opening.on .ln{filter:blur(0);}
+.opening.on .ln-1{opacity:1; transform:none; transition-delay:.3s;}
+.standfirst{
+  margin-top:clamp(4px,1.5vh,20px); font-size:clamp(17px,2.1vw,20px); color:var(--coal);
+  max-width:34ch; margin-inline:auto; line-height:1.62;
+  opacity:0; transition:opacity 1.6s var(--ease) 6.8s; position:relative; z-index:3;
+}
+.opening.on .standfirst{opacity:1;}
+.scroll-cue{
+  position:absolute; bottom:30px; left:50%; translate:-50% 0; z-index:3;
+  font-family:'Source Sans 3',sans-serif; font-size:11px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--coal); display:grid; justify-items:center; gap:12px;
+}
+.scroll-cue i{display:block; width:1px; height:38px; background:linear-gradient(var(--gold), transparent);
+  animation:pull 3s var(--ease) infinite;}
+@keyframes pull{0%{transform:scaleY(.12);transform-origin:top;opacity:0}45%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
+
+/* ---------- bands ---------- */
+.band{position:relative; padding:clamp(76px,12vh,140px) clamp(22px,6vw,40px);}
+.band--tint{background:var(--paper-2);}
+.band--foto{overflow:hidden;}
+.foto{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:var(--foto) var(--misto,center)/cover no-repeat;
+  opacity:var(--kryti,.25); mix-blend-mode:multiply;
+}
+.foto::after{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(60% 50% at 50% 50%, rgba(232,227,218,.93) 0%, rgba(232,227,218,.72) 58%, transparent 92%);
+}
+.band > *:not(.grain):not(.mark):not(.foto){position:relative; z-index:2;}
+.wrap{max-width:var(--measure); margin:0 auto;}
+.wide{max-width:60rem; margin:0 auto;}
+.centre{text-align:center;}
+.overline{
+  font-family:'Source Sans 3',sans-serif; font-size:12.5px; font-weight:600;
+  letter-spacing:.24em; text-transform:uppercase; color:var(--gold); margin:0 0 20px;
+}
+h2{font-size:clamp(27px,4vw,46px); line-height:1.18; margin:0 0 24px; text-wrap:balance;}
+h3{font-size:21px; line-height:1.3; margin:0 0 10px;}
+.lede{font-size:clamp(19px,2.3vw,23px); line-height:1.55;}
+.aside{font-size:16px; color:var(--coal); opacity:.86;}
+.dropcap::first-letter{
+  float:left; font-family:'Playfair Display',serif; font-size:4.4em; line-height:.82;
+  padding:.06em .1em 0 0; color:var(--gold);
+}
+
+/* ---------- mechanic 1: the dial ---------- */
+.dial-band{position:relative; background:var(--paper); padding:clamp(76px,12vh,140px) clamp(22px,6vw,40px);}
+.dial-band > *:not(.grain):not(.mark){position:relative; z-index:2;}
+.dial-stage{max-width:46rem; margin:0 auto;}
+.passage{font-size:clamp(21px,2.8vw,30px); line-height:1.55; color:var(--ink); min-height:13em;}
+.swap{position:relative; display:inline-block; white-space:nowrap; vertical-align:baseline;}
+.swap .a,.swap .b{display:inline-block; transition:opacity .32s linear;}
+.swap .b{position:absolute; left:0; top:0; white-space:nowrap; font-style:italic; color:var(--gold); opacity:0;}
+.dial-wrap{margin-top:48px; position:relative;}
+.dial-ends{
+  display:flex; justify-content:space-between; font-family:'Source Sans 3',sans-serif;
+  font-size:11.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--coal); margin-bottom:18px;
+}
+.dial-ends span{transition:color .3s, opacity .3s; opacity:.5;}
+.dial-ends span.live{color:var(--gold); opacity:1;}
+input[type=range].dial{
+  -webkit-appearance:none; appearance:none; width:100%; height:1px;
+  background:var(--stone); outline:none; cursor:pointer; margin:0;
+}
+input[type=range].dial::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:26px; height:26px; rotate:45deg;
+  background:var(--paper); border:1px solid var(--gold); cursor:grab;
+  box-shadow:0 4px 14px rgba(34,37,42,.12);
+}
+input[type=range].dial::-moz-range-thumb{
+  width:24px; height:24px; rotate:45deg; background:var(--paper); border:1px solid var(--gold);
+  cursor:grab; box-shadow:0 4px 14px rgba(34,37,42,.12);
+}
+.dial-hint{
+  margin-top:24px; text-align:center; font-family:'Source Sans 3',sans-serif;
+  font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--coal);
+  opacity:.7; transition:opacity .5s;
+}
+.dial-hint.gone{opacity:0;}
+
+/* ---------- mechanic 2: nested sheaths ---------- */
+.maps{position:relative;}
+.maps-track{height:420svh;}
+.maps-stage{
+  position:sticky; top:0; height:100svh; overflow:hidden;
+  display:grid; place-items:center; padding:8svh clamp(12px,3vw,40px) 11svh;
+  background:radial-gradient(64% 52% at 50% 46%, #FFFDF9 0%, var(--paper) 58%, var(--paper-2) 100%);
+}
+.maps-cap{position:absolute; top:6svh; left:50%; translate:-50% 0; text-align:center; width:min(40ch,92vw); z-index:3;}
+.maps-cap p{
+  margin:0; font-family:'Source Sans 3',sans-serif; font-size:12px; font-weight:600;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--gold);
+}
+.sheaths{width:min(96vw,62rem); height:min(70svh,600px); display:block; position:relative; z-index:2;}
+.sh{fill:none; stroke:var(--stone); stroke-width:1;
+  opacity:0; transition:opacity .9s var(--ease), stroke .9s var(--ease);}
+.sh.on{opacity:1;}
+.sh.lit{stroke:var(--gold);}
+.sh.orphan{stroke:var(--red); stroke-dasharray:4 6;}
+.spoke{stroke:var(--stone); stroke-width:1; fill:none; opacity:0; transition:opacity .8s var(--ease);}
+.spoke.on{opacity:.75;}
+.spoke.orphan{stroke:var(--red); stroke-dasharray:4 6;}
+.tagW,.tagE{opacity:0; transition:opacity .8s var(--ease);}
+.tagW.on,.tagE.on{opacity:1;}
+.tagW.dim,.tagE.dim{opacity:.36;}
+.tagW text.n,.tagE text.n{font-family:'EB Garamond',Georgia,serif; font-size:19px; fill:var(--ink);}
+.tagW text.s,.tagE text.s{font-family:'Source Sans 3',sans-serif; font-size:11px;
+  letter-spacing:.14em; text-transform:uppercase; fill:var(--coal); opacity:.7;}
+.legend{font-family:'Source Sans 3',sans-serif; font-size:11px; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase; fill:var(--coal); opacity:0; transition:opacity .7s;}
+.legend.on{opacity:.65;}
+.maps-verdict{
+  position:absolute; bottom:5svh; left:50%; translate:-50% 0; text-align:center; z-index:3;
+  width:min(44ch,92vw); font-family:'Playfair Display',serif; font-size:clamp(17px,2.2vw,24px);
+  line-height:1.42; color:var(--ink); opacity:0; transition:opacity .9s var(--ease);
+}
+.maps-verdict.on{opacity:1;}
+@media (max-width:860px){
+  .tagW text.n,.tagE text.n{font-size:26px;}
+  .tagW text.s,.tagE text.s{font-size:15px; letter-spacing:.05em;}
+  .legend{font-size:16px;}
+  .maps-track{height:340svh;}
+}
+@media (max-width:780px){
+  .tagW text.n,.tagE text.n{font-size:40px;}
+  .tagW text.s,.tagE text.s{display:none;}
+  .legend{font-size:32px;}
+  .spoke{stroke-width:2;}
+  .sh{stroke-width:2;}
+  .sheaths{height:min(64svh,520px);}
+}
+
+/* ---------- dark full-bleed ---------- */
+.night{
+  position:relative; background:var(--dark); color:#CFC9BF; overflow:hidden;
+  padding:clamp(90px,15vh,170px) clamp(22px,6vw,40px);
+}
+.inkoust{
+  position:absolute; left:0; top:0; width:100%; height:min(78svh,760px);
+  z-index:0; pointer-events:none;
+  background:url('assets/inkoust.webp') center 38%/cover no-repeat;
+  opacity:.72;
+  mask-image:linear-gradient(180deg, #000 0%, #000 46%, transparent 96%);
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 46%, transparent 96%);
+}
+.night > *:not(.grain):not(.mark):not(.inkoust){position:relative; z-index:2;}
+.night h2{color:var(--paper);}
+.night .overline{color:var(--gold-dark);}
+.night .lede{color:var(--paper);}
+.night-quote{
+  text-align:center; max-width:30ch; margin:0 auto clamp(50px,8vh,90px);
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(23px,3.4vw,36px); line-height:1.34; color:var(--paper);
+}
+.night-cite{display:block; margin-top:26px; font-style:normal; font-family:'Source Sans 3',sans-serif;
+  font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-dark);}
+
+/* ---------- two lists ---------- */
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:0; max-width:56rem; margin:38px auto 0;
+  border-top:1px solid rgba(214,211,204,.22);}
+.pair > div{padding:30px 32px 32px; border-right:1px solid rgba(214,211,204,.22);}
+.pair > div:last-child{border-right:0;}
+.pair h3{margin-bottom:18px; color:var(--paper);}
+.pair ul{margin:0; padding:0; list-style:none;}
+.pair li{padding:9px 0 9px 24px; position:relative; font-size:17.5px; line-height:1.55; color:#CFC9BF;}
+.pair li::before{content:""; position:absolute; left:2px; top:17px; width:5px; height:5px;
+  background:var(--gold-dark); rotate:45deg;}
+.pair--no li::before{background:#4A453D;}
+@media (max-width:720px){
+  .pair{grid-template-columns:1fr;}
+  .pair > div{border-right:0; border-bottom:1px solid rgba(214,211,204,.22); padding:26px 0 28px;}
+  .pair > div:last-child{border-bottom:0;}
+}
+
+/* ---------- closing ---------- */
+.closing{position:relative; overflow:hidden; text-align:center; min-height:100svh;
+  display:grid; place-items:center; padding:clamp(90px,15vh,160px) clamp(22px,6vw,40px);
+  background:radial-gradient(70% 54% at 50% 34%, #FFFDF9 0%, var(--paper) 60%, var(--paper-2) 100%);}
+.closing > *:not(.grain):not(.mark){position:relative; z-index:2;}
+.crest--closing{margin-top:clamp(-10px,-1vh,0px);}
+.closing .mark{width:min(72vmin,620px);}
+.inside--closing{font-size:clamp(28px,5vmin,50px);}
+.closing.on .inside .w1{opacity:1; transform:none; transition-delay:5.6s;}
+.closing.on .mark .lens{opacity:.09;}
+.closing h2{max-width:17ch; margin-inline:auto;}
+.closing .wrap{position:relative; z-index:2;}
+.textlink{
+  display:inline-block; margin-top:32px; font-family:'Source Sans 3',sans-serif;
+  font-size:14px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(154,107,51,.4);
+  padding-bottom:6px; transition:color .25s, border-color .25s;
+}
+.textlink:hover{color:var(--ink); border-bottom-color:var(--ink);}
+.textlink span{margin-left:.55em;}
+.note{margin-top:26px; font-size:16px; color:var(--coal); max-width:40ch; margin-inline:auto;}
+
+/* ---------- colophon ---------- */
+.colophon{position:relative; background:var(--dark); color:#8C8880;
+  padding:clamp(34px,4vw,52px) clamp(22px,6vw,40px); overflow:hidden;}
+.colophon > *:not(.grain):not(.mark){position:relative; z-index:2;}
+.colophon-in{max-width:56rem; margin:0 auto; font-family:'Source Sans 3',sans-serif; font-size:13.5px; line-height:1.8;}
+.colophon .wordmark{display:inline-block; margin-bottom:22px;}
+.colophon .wordmark img{height:22px;}
+.colophon a{color:var(--gold-dark); text-decoration-thickness:1px; text-underline-offset:3px;}
+.colophon a:hover{color:var(--paper);}
+.cmenu{margin:0 0 6px; font-size:12.5px; line-height:1.6;}
+.cmenu b{color:#C9C4BB; font-weight:600; font-size:11px; letter-spacing:.18em; text-transform:uppercase; margin-right:8px;}
+.cmenu .here{color:#8C8880; opacity:.7;}
+.imprint{font-size:11.5px; margin:16px 0 0; opacity:.8;}
+
+[data-reveal]{opacity:0; transform:translateY(22px); transition:opacity .95s var(--ease), transform 1.05s var(--ease);}
+[data-reveal].on{opacity:1; transform:none;}
+
+@media (max-width:640px){
+  .mark{width:min(104vw,520px);}
+  .closing .mark{width:min(100vw,470px);}
+  .crest h1{max-width:11ch;}
+}
+@media (pointer:coarse){ .textlink,.mast-link{min-height:44px; display:inline-flex; align-items:center;} }
+@media (max-height:620px) and (min-width:760px){
+  .mark{width:min(66vmin,600px);}
+  .sheaths{height:min(80svh,480px);}
+  .opening{padding:10svh clamp(20px,5vw,40px) 12svh;}
+}
+@media (prefers-reduced-motion:reduce){
+  .scroll-cue i{animation:none;}
+  .maps-track{height:auto;}
+  .maps-stage{position:static; height:auto; padding:12svh 0;}
+  [data-reveal]{opacity:1; transform:none;}
+  .opening .ln,.standfirst{opacity:1 !important; transform:none !important; filter:none !important;}
+  .mark .obr{stroke-dashoffset:0 !important;}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://danielpaulus.net/#person","name":"Daniel Paulus","url":"https://danielpaulus.net/","jobTitle":"Writer and teacher","description":"Depth psychology and Vedic traditions.","sameAs":["https://danielpaulus.substack.com/","https://www.paulus.yoga/"]},{"@type":"WebSite","@id":"https://story.danielpaulus.net/#site","url":"https://story.danielpaulus.net/","name":"Daniel Paulus · Stories","inLanguage":"en-GB","publisher":{"@id":"https://danielpaulus.net/#person"}},{"@type":"Article","@id":"https://story.danielpaulus.net/one-inner-world#article","headline":"Different languages, one inner world","description":"Depth psychology and the Vedic tradition describe the same inner events in different languages. Here is the translation, and here is exactly where it fails.","url":"https://story.danielpaulus.net/one-inner-world","inLanguage":"en-GB","image":"https://story.danielpaulus.net/one-inner-world/assets/og.jpg","author":{"@id":"https://danielpaulus.net/#person"},"publisher":{"@id":"https://danielpaulus.net/#person"},"isPartOf":{"@id":"https://story.danielpaulus.net/#site"}},{"@type":"BreadcrumbList","@id":"https://story.danielpaulus.net/one-inner-world#crumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Daniel Paulus","item":"https://danielpaulus.net/"},{"@type":"ListItem","position":2,"name":"Different languages, one inner world","item":"https://story.danielpaulus.net/one-inner-world"}]}]}
+</script>
+</head>
+<body>
+
+<header class="masthead" id="masthead">
+  <a class="wordmark" href="https://danielpaulus.net/" aria-label="Daniel Paulus"><img src="assets/logo.png" alt="Daniel Paulus" width="1040" height="95"></a>
+  <span class="mast-mid">One inner world</span>
+  <a class="mast-link" href="https://danielpaulus.substack.com/">Read the essays</a>
+</header>
+
+<section class="opening" id="opening">
+  <div class="vlakna" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="opening-in">
+    <h1 class="above"><span class="ln ln-1">Different languages,</span></h1>
+
+    <div class="crest">
+      <svg class="mark" viewBox="0 0 900 620" aria-hidden="true">
+        <defs><clipPath id="clipA"><circle cx="360" cy="310" r="238"/></clipPath></defs>
+        <circle class="obr c1" cx="360" cy="310" r="238" pathLength="1"/>
+        <circle class="obr c2" cx="540" cy="310" r="238" pathLength="1"/>
+        <circle class="lens" cx="540" cy="310" r="238" clip-path="url(#clipA)"/>
+      </svg>
+      <p class="inside" aria-hidden="true"><span class="w w1">one</span><span class="w w2">inner</span><span class="w w3">world</span></p>
+    </div>
+    <p class="standfirst">Two traditions describe the same inner events. Below is one paragraph written in both. Move the dial and watch it change hands.</p>
+  </div>
+  <span class="scroll-cue"><i></i>Move the dial</span>
+</section>
+
+<section class="dial-band">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wide centre">
+    <p class="overline" data-reveal>One paragraph, two vocabularies</p>
+    <h2 data-reveal>Nothing in the meaning changes. Everything in the reach does.</h2>
+  </div>
+
+  <div class="dial-stage" data-reveal>
+    <p class="passage" id="passage"></p>
+    <div class="dial-wrap">
+      <div class="dial-ends">
+        <span id="endLeft" class="live">Depth psychology</span>
+        <span id="endRight">Vedic tradition</span>
+      </div>
+      <input type="range" class="dial" id="dial" min="0" max="100" value="0" aria-label="Move between the two vocabularies">
+      <p class="dial-hint" id="dialHint">Drag</p>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:64px">
+    <p data-reveal>Every word that moved is doing roughly the same work. Not one of them is doing exactly the same work. That gap is not a nuisance to be smoothed over. It is the whole subject.</p>
+  </div>
+</section>
+
+<section class="maps" id="maps">
+  <div class="maps-track">
+    <div class="maps-stage">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="maps-cap"><p id="mapsCaption">One inner world, two maps</p></div>
+      <svg class="sheaths" id="sheaths" viewBox="0 0 1000 660" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g id="ringGroup"></g>
+        <g id="spokeGroup"></g>
+        <g id="tagGroup"></g>
+        <text class="legend" id="legW" x="30" y="34">Depth psychology</text>
+        <text class="legend" id="legE" x="970" y="34" text-anchor="end">Vedānta</text>
+      </svg>
+      <p class="maps-verdict" id="mapsVerdict">Three of them nearly meet. Four have nothing to meet. That is the honest result, and it tells you more than a tidy diagram would.</p>
+    </div>
+  </div>
+</section>
+
+<section class="night">
+  <div class="inkoust" aria-hidden="true"></div>
+  <div class="grain grain--dark" aria-hidden="true"></div>
+  <blockquote class="night-quote">
+    Depth psychology described the inner landscape most people never visit. The Vedic tradition teaches how to live in it.
+    <cite class="night-cite">Daniel Paulus</cite>
+  </blockquote>
+
+  <div class="wrap">
+    <p class="overline" data-reveal>A necessary distinction</p>
+    <h2 data-reveal>Translation is not the same as merging</h2>
+    <p data-reveal>It would be easy, and it would sell, to say that these traditions are two descriptions of one truth. I do not think that is true, and I think saying it does damage.</p>
+    <p data-reveal>The moment several traditions are folded into one teaching, the differences vanish, and the differences are where the useful information is. A tradition earns its authority by having chosen something and given other things up. Flatten that and you have not honoured four paths. You have built a fifth, and it is thinner than any of them.</p>
+    <p class="lede" data-reveal>So I translate. I show the same event in more than one language, including the places where the languages contradict each other, and I leave the choice with the person in front of me.</p>
+  </div>
+
+  <div class="pair" data-reveal>
+    <div>
+      <h3>What I do</h3>
+      <ul>
+        <li>Put a term into plain language without thinning it out</li>
+        <li>Read one person across body, psyche, myth and culture at once</li>
+        <li>Show the same question in several traditions, differences included</li>
+        <li>Say which part is documented, which is a traditional model, and which is my own reading</li>
+      </ul>
+    </div>
+    <div class="pair--no">
+      <h3>What I do not do</h3>
+      <ul>
+        <li>Merge traditions into a single teaching</li>
+        <li>Offer techniques as shortcuts</li>
+        <li>Ask anyone to believe something before they can test it</li>
+        <li>Take the position of a teacher who is not to be questioned</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band band--tint band--foto" style="--foto:url('assets/zapisniky.webp'); --kryti:.28; --misto:center 54%">
+  <div class="foto" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="overline" data-reveal>Where the material comes from</p>
+    <h2 data-reveal>Two apprenticeships, running at the same time</h2>
+    <p class="dropcap" data-reveal>Twenty years in senior management in international companies, and the same twenty years in personal psychological and contemplative work. Not one after the other. At the same time, and for a long while without either side knowing about the other.</p>
+    <p data-reveal>The psychological side runs through Jung, von Franz, Hollis and Johnson, and through my own analysis. The Eastern side runs through study with David Frawley and Robert Svoboda, and through initiation in the Śrī Vidyā line, where a technique and a mantra can only be received from someone who received them.</p>
+    <p class="aside" data-reveal>I state the lineage once, plainly, because it says where the material comes from. It is not a claim to authority and it is not for sale.</p>
+  </div>
+</section>
+
+<section class="closing" id="closing">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="overline" data-reveal>Where this continues</p>
+    <h2 data-reveal>Which of the two languages have you been missing?</h2>
+
+    <div class="crest crest--closing">
+      <svg class="mark" viewBox="0 0 900 620" aria-hidden="true">
+        <defs><clipPath id="clipB"><circle cx="360" cy="310" r="238"/></clipPath></defs>
+        <circle class="obr c1" cx="360" cy="310" r="238" pathLength="1"/>
+        <circle class="obr c2" cx="540" cy="310" r="238" pathLength="1"/>
+        <circle class="lens" cx="540" cy="310" r="238" clip-path="url(#clipB)"/>
+      </svg>
+      <p class="inside inside--closing" aria-hidden="true"><span class="w w1">both</span></p>
+    </div>
+    <p class="lede" data-reveal style="max-width:33ch; margin-inline:auto">I write an essay every two weeks. One idea, followed to the end, through a primary source and a particular case.</p>
+    <p data-reveal><a class="textlink" href="https://danielpaulus.substack.com/">Read the essays<span>&rarr;</span></a></p>
+    <p class="note" data-reveal>Free. No sequence, no upsell, no course at the end of it.</p>
+  </div>
+</section>
+
+<footer class="colophon">
+  <div class="grain grain--dark" aria-hidden="true"></div>
+  <div class="colophon-in">
+    <a class="wordmark" href="https://danielpaulus.net/" aria-label="Daniel Paulus"><img src="assets/logo.png" alt="Daniel Paulus" width="1040" height="95"></a>
+    <p class="cmenu"><b>Stories:</b> <span class="here">One inner world</span></p>
+    <p class="cmenu"><b>Elsewhere:</b>
+      <a href="https://danielpaulus.net/">danielpaulus.net</a> ·
+      <a href="https://danielpaulus.substack.com/">Substack</a>
+    </p>
+    <p class="cmenu"><b>In Czech:</b> <a href="https://www.paulus.yoga/">paulus.yoga</a></p>
+    <p class="imprint">Depth psychology and Vedic traditions. Written and edited by Daniel Paulus.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var items = document.querySelectorAll("[data-reveal]");
+  if(still){
+    Array.prototype.forEach.call(items, function(e){ e.classList.add("on"); });
+  } else {
+    var io = new IntersectionObserver(function(rows){
+      rows.forEach(function(r){
+        if(!r.isIntersecting) return;
+        var kin = Array.prototype.filter.call(r.target.parentNode.children, function(x){
+          return x.hasAttribute && x.hasAttribute("data-reveal");
+        });
+        r.target.style.transitionDelay = (Math.max(0, kin.indexOf(r.target)) * 0.09).toFixed(2) + "s";
+        r.target.classList.add("on");
+        io.unobserve(r.target);
+      });
+    }, {rootMargin:"0px 0px -12% 0px", threshold:0.14});
+    Array.prototype.forEach.call(items, function(e){ io.observe(e); });
+  }
+
+  var opening = document.getElementById("opening");
+  requestAnimationFrame(function(){ opening.classList.add("on"); });
+
+  var closing = document.getElementById("closing");
+  if(still){
+    closing.classList.add("on");
+  } else {
+    var ioc = new IntersectionObserver(function(r){
+      if(r[0].isIntersecting){ closing.classList.add("on"); ioc.disconnect(); }
+    }, {threshold:.08});
+    ioc.observe(closing);
+  }
+
+  var masthead = document.getElementById("masthead");
+  window.addEventListener("scroll", function(){
+    masthead.classList.toggle("on", window.scrollY > window.innerHeight * .8);
+  }, {passive:true});
+
+  /* ---------- the dial ---------- */
+  var PASSAGE = [
+    "Something in you moves before you decide anything. It is not quite you, and it is not a stranger either. Call it ",
+    ["a complex", "a saṃskāra"],
+    ", a groove worn in by repetition. It runs on ",
+    ["libido", "prāṇa"],
+    ", the energy that makes anything happen at all, and it spends that energy on the same manoeuvre it has always used. When it fires, ",
+    ["the ego", "ahaṃkāra"],
+    " is put out of the driver's seat for a few seconds. Afterwards you say you were not yourself. What you were, more precisely, is a part of yourself with ",
+    ["an autonomous life", "a momentum of its own"],
+    ". The work is not to remove it. The work is to know it well enough that ",
+    ["consciousness", "viveka"],
+    " arrives before the manoeuvre does."
+  ];
+
+  var passageEl = document.getElementById("passage");
+  var swaps = [];
+  PASSAGE.forEach(function(part){
+    if(typeof part === "string"){ passageEl.appendChild(document.createTextNode(part)); return; }
+    var s = document.createElement("span");
+    s.className = "swap";
+    var a = document.createElement("span"); a.className = "a"; a.textContent = part[0];
+    var b = document.createElement("span"); b.className = "b"; b.textContent = part[1];
+    s.appendChild(a); s.appendChild(b);
+    passageEl.appendChild(s);
+    swaps.push({wrap:s, a:a, b:b});
+  });
+
+  function paintSwaps(v){
+    swaps.forEach(function(s, i){
+      var gate = (i + 0.5) / swaps.length;
+      var flipped = v > gate;
+      var w = Math.max(s.a.offsetWidth, s.b.offsetWidth);
+      if(w) s.wrap.style.width = w + "px";
+      s.a.style.opacity = flipped ? 0 : 1;
+      s.b.style.opacity = flipped ? 1 : 0;
+    });
+  }
+
+  var dial = document.getElementById("dial");
+  var hint = document.getElementById("dialHint");
+  var endLeft = document.getElementById("endLeft");
+  var endRight = document.getElementById("endRight");
+  var touched = false;
+
+  function paintDial(){
+    var v = dial.value / 100;
+    paintSwaps(v);
+    endLeft.classList.toggle("live", v < 0.5);
+    endRight.classList.toggle("live", v >= 0.5);
+  }
+  dial.addEventListener("input", function(){
+    if(!touched){ touched = true; hint.classList.add("gone"); }
+    paintDial();
+  });
+  window.addEventListener("resize", paintDial);
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ paintDial(); setTimeout(paintDial, 120); });
+  }
+  setTimeout(paintDial, 600);
+  setTimeout(paintDial, 2000);
+
+  /* ---------- nested sheaths ---------- */
+  var CX = 500, CY = 320;
+  var LAYERS = [
+    {r:262, east:"Annamaya",    eastSub:"the body made of food",
+             west:"",           westSub:"", pair:false, uhel:52},
+    {r:214, east:"Prāṇamaya",   eastSub:"the breath body",
+             west:"",           westSub:"", pair:false, uhel:26},
+    {r:166, east:"Manomaya",    eastSub:"the mind that receives",
+             west:"Ego and personal unconscious", westShort:"Ego", westSub:"what I know and what I put away",
+             pair:true, uhel:2},
+    {r:118, east:"Vijñānamaya", eastSub:"the sheath of discernment",
+             west:"The discerning function", westShort:"Discernment", westSub:"what tells one thing from another",
+             pair:true, uhel:-24},
+    {r:70,  east:"Ānandamaya",  eastSub:"the innermost sheath",
+             west:"The Self",   westShort:"The Self", westSub:"a centre that is not the ego",
+             pair:true, uhel:-50}
+  ];
+
+  var PRAVY_X = 726, LEVY_X = 274;
+  var RADKY_E = [96, 176, 256, 336, 416];
+  var RADKY_W = [256, 336, 416];
+  var OSIRELE = [
+    {y:520, west:"Persona", westShort:"Persona", westSub:"the face turned outward, not a layer of being"},
+    {y:588, west:"Collective unconscious", westShort:"Collective", westSub:"shared and historical, not yours alone"}
+  ];
+
+  var SVG = "http://www.w3.org/2000/svg";
+  var uzko = window.matchMedia("(max-width: 780px)").matches;
+  var ringGroup = document.getElementById("ringGroup");
+  var spokeGroup = document.getElementById("spokeGroup");
+  var tagGroup = document.getElementById("tagGroup");
+  var rings = [], spokesE = [], spokesW = [], tagsE = [], tagsW = [], orphans = [];
+
+  function tag(x, y, anchor, cls, name, sub){
+    var g = document.createElementNS(SVG, "g");
+    g.setAttribute("class", cls);
+    var t1 = document.createElementNS(SVG, "text");
+    t1.setAttribute("x", x); t1.setAttribute("y", y);
+    t1.setAttribute("text-anchor", anchor); t1.setAttribute("class", "n");
+    t1.textContent = name;
+    var t2 = document.createElementNS(SVG, "text");
+    t2.setAttribute("x", x); t2.setAttribute("y", y + 19);
+    t2.setAttribute("text-anchor", anchor); t2.setAttribute("class", "s");
+    t2.textContent = sub;
+    g.appendChild(t1); g.appendChild(t2);
+    tagGroup.appendChild(g);
+    return g;
+  }
+
+  function vodic(x1, y1, x2, y2, cls){
+    var l = document.createElementNS(SVG, "polyline");
+    var lom = x2 > x1 ? x1 + 26 : x1 - 26;
+    l.setAttribute("points", x1 + "," + y1 + " " + lom + "," + y1 + " " + x2 + "," + y2);
+    l.setAttribute("class", cls);
+    l.setAttribute("fill", "none");
+    spokeGroup.appendChild(l);
+    return l;
+  }
+
+  var poradiW = 0;
+  LAYERS.forEach(function(L, i){
+    var c = document.createElementNS(SVG, "circle");
+    c.setAttribute("cx", CX); c.setAttribute("cy", CY); c.setAttribute("r", L.r);
+    c.setAttribute("class", "sh");
+    ringGroup.appendChild(c);
+    rings.push({el:c, pair:L.pair});
+
+    /* pravá strana: popisek v řádku, vodič k obvodu prstence pod daným úhlem */
+    var a = L.uhel * Math.PI / 180;
+    var px = CX + Math.cos(a) * L.r, py = CY - Math.sin(a) * L.r;
+    tagsE.push(tag(PRAVY_X + 14, RADKY_E[i], "start", "tagE", L.east, L.eastSub));
+    spokesE.push(vodic(PRAVY_X, RADKY_E[i] - 5, px, py, "spoke"));
+
+    if(L.west){
+      var aw = (180 - L.uhel) * Math.PI / 180;
+      var qx = CX + Math.cos(aw) * L.r, qy = CY - Math.sin(aw) * L.r;
+      tagsW.push(tag(LEVY_X - 14, RADKY_W[poradiW], "end", "tagW", uzko ? L.westShort : L.west, L.westSub));
+      spokesW.push(vodic(LEVY_X, RADKY_W[poradiW] - 5, qx, qy, "spoke"));
+      poradiW++;
+    }
+  });
+
+  OSIRELE.forEach(function(O){
+    orphans.push(tag(LEVY_X - 14, O.y, "end", "tagW", uzko ? O.westShort : O.west, O.westSub));
+    var l = document.createElementNS(SVG, "line");
+    l.setAttribute("x1", LEVY_X); l.setAttribute("y1", O.y - 5);
+    l.setAttribute("x2", LEVY_X + 52); l.setAttribute("y2", O.y - 5);
+    l.setAttribute("class", "spoke orphan");
+    spokeGroup.appendChild(l);
+    orphans.push(l);
+  });
+
+  var CAPTIONS = [
+    "One inner world, two maps",
+    "The Vedic map: five sheaths, one inside the next",
+    "The Western map, laid alongside",
+    "Three of them nearly meet",
+    "And these two have nothing to meet"
+  ];
+
+  var maps = document.getElementById("maps");
+  var caption = document.getElementById("mapsCaption");
+  var verdict = document.getElementById("mapsVerdict");
+  var legW = document.getElementById("legW");
+  var legE = document.getElementById("legE");
+  var lastStage = -1, waiting = false;
+
+  function paintMaps(){
+    waiting = false;
+    var r = maps.getBoundingClientRect();
+    var run = maps.offsetHeight - window.innerHeight;
+    var p = run > 0 ? (-r.top) / run : 0;
+    p = p < 0 ? 0 : (p > 1 ? 1 : p);
+    var stage = p < 0.12 ? 0 : p < 0.32 ? 1 : p < 0.52 ? 2 : p < 0.74 ? 3 : 4;
+    if(stage === lastStage) return;
+    lastStage = stage;
+
+    caption.textContent = CAPTIONS[stage];
+    legE.classList.toggle("on", stage >= 1);
+    legW.classList.toggle("on", stage >= 2);
+
+    rings.forEach(function(R){
+      R.el.classList.toggle("on", stage >= 1);
+      R.el.classList.toggle("lit", stage >= 3 && R.pair);
+      R.el.classList.toggle("orphan", stage >= 4 && !R.pair);
+    });
+    tagsE.forEach(function(t){ t.classList.toggle("on", stage >= 1); });
+    spokesE.forEach(function(s){ s.classList.toggle("on", stage >= 1); });
+    tagsW.forEach(function(t){ t.classList.toggle("on", stage >= 2); });
+    spokesW.forEach(function(s){ s.classList.toggle("on", stage >= 2); });
+    orphans.forEach(function(o){ o.classList.toggle("on", stage >= 4); });
+    LAYERS.forEach(function(L, i){
+      if(tagsE[i]) tagsE[i].classList.toggle("dim", stage >= 4 && !L.pair);
+    });
+    verdict.classList.toggle("on", stage >= 4);
+  }
+
+  if(still){
+    rings.forEach(function(R){ R.el.classList.add("on"); });
+    tagsE.concat(tagsW, orphans).forEach(function(t){ t.classList.add("on"); });
+    spokesE.concat(spokesW).forEach(function(s){ s.classList.add("on"); });
+    verdict.classList.add("on");
+    legW.classList.add("on"); legE.classList.add("on");
+  } else {
+    window.addEventListener("scroll", function(){
+      if(!waiting){ waiting = true; requestAnimationFrame(paintMaps); }
+    }, {passive:true});
+    window.addEventListener("resize", paintMaps);
+    paintMaps();
+  }
+})();
+</script>
+
+</body>
+</html>

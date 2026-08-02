@@ -1,0 +1,7 @@
+/one-inner-world/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/one-inner-world/*
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
