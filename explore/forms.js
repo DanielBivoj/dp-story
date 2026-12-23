@@ -1,0 +1,15 @@
+/* Formuláře Explore ze systeme.io (trychtýř DP Library forms).
+   Na doméně danielpaulus.net se místo náhledové karty načte živý formulář. */
+const SIO={
+  letter:['26625194','480348522439045ccd3b9caaef6cd3d3b22f3f6e'],
+  guidance:['26625196','4803485486151685d3a2f23b9df423293acd045b'],
+  course:['26625198','48034860eceb0db1a1cb15eba6441eb4c351db4b']
+};
+if(/(^|\.)danielpaulus\.net$/.test(location.hostname)) document.querySelectorAll('[data-sio]').forEach(b=>{
+  const [id,key]=SIO[b.dataset.sio], s=document.createElement('script');
+  s.id='form-script-tag-'+id; s.src='https://www.danielpaulus.net/public/remote/page/'+key+'.js';
+  s.onerror=()=>{b.innerHTML='<p>The form did not load. Please write to <a href="mailto:info@danielpaulus.net">info@danielpaulus.net</a>.</p>'};
+  b.classList.add('live'); b.replaceChildren(s);
+});
+document.addEventListener('submit',e=>{const f=e.target; if(!f.dataset.form) return; e.preventDefault();
+  f.querySelector('[role=status]').textContent='Preview: the live form works only on danielpaulus.net, so nothing was sent.'});
