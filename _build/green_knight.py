@@ -235,11 +235,11 @@ for a,b in {'"jaro"':'"spring"','"léto"':'"summer"','"podzim"':'"autumn"','"Vš
     assert a in js,a; js=js.replace(a,b)
 # hlavička a patička přímo z hlavní stránky, aby byly vždy stejné
 _i=open('/home/claude/library/index.html',encoding='utf-8').read()
-HLAVA=re.search(r'<header class="top ui">.*?</header>',_i,re.S).group(0)
-HLAVA=HLAVA.replace('<header class="top ui">','<header class="top ui" id="hlava">').replace('src="assets/','src="../assets/').replace('<a href="#" aria-current="page">','<a href="../index.html" aria-current="true">')
-PATA=re.search(r'<footer class="ui">.*?</footer>',_i,re.S).group(0).replace('<footer class="ui">','<footer class="ui pata">')
-TOPCSS='\n'.join(l for l in _i.split('\n') if l.startswith(('.top{','.top img{','@media(max-width:760px){.top{')))
-assert '../index.html' in HLAVA and TOPCSS.count('\n')==2
+HLAVA=re.search(r'<header class="top">.*?</header>',_i,re.S).group(0)
+HLAVA=HLAVA.replace('<header class="top">','<header class="top" id="hlava">').replace('src="assets/','src="../assets/').replace('<a href="#" aria-current="page">','<a href="../index.html" aria-current="true">')
+PATA=re.search(r'<footer class="pata">.*?</footer>',_i,re.S).group(0).replace('src="assets/','src="../assets/')
+TOPCSS=''
+assert '../index.html' in HLAVA
 m,_n=re.subn(r'<footer class="dpf">.*?</footer>',lambda _:PATA,m,flags=re.S); _m='m'
 if not _n: js,_n=re.subn(r'<footer class="dpf">.*?</footer>',lambda _:PATA,js,flags=re.S)
 assert _n==1
@@ -262,14 +262,13 @@ html=f'''<!DOCTYPE html>
 <link rel="preload" as="image" href="assets/uvod.webp">
 <link rel="stylesheet" href="../assets/fonts.css">
 {css}
+<link rel="stylesheet" href="../assets/web.css">
 <style>
 /* Daniel Paulus */
 {TOPCSS}
-.top{{--g:clamp(18px,4vw,56px);--gold:#9A6B33;position:fixed;inset:0 0 auto;z-index:60;background:#F2EFEA;color:#22252A;font:400 15px/1.55 'Source Sans 3',system-ui,sans-serif;letter-spacing:0;transition:transform .35s}}
-@media(min-width:761px){{body{{padding-top:88px}}#dolu{{margin-bottom:88px}}}}
-.top.skryta{{transform:translateY(-101%)}}.top a:not([aria-current]):not(:hover){{color:inherit}}.top img{{display:block;object-fit:cover}}
-.pata{{border-top:1px solid #D6D3CC;background:#F2EFEA;color:#22252A;padding:34px 0 46px;font:400 15px/1.55 'Source Sans 3',system-ui,sans-serif;letter-spacing:0;text-align:left}}
-.pata .w{{max-width:1360px;margin:auto;padding-inline:clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}}.pata a{{color:inherit;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 0;margin-right:20px}}.pata p{{margin:0}}
+#hlava{{position:fixed;inset:0 0 auto;transition:transform .35s}}
+body{{padding-top:107px}}#dolu{{margin-bottom:107px}}@media(max-width:767px){{body{{padding-top:56px}}#dolu{{margin-bottom:56px}}}}
+#hlava.skryta{{transform:translateY(-101%)}}
 .in p:not(.kick):not(.znak-popis):not(.odber-f-p):not(.posledni),.txt p:not(.kick):not(.velka):not(.obdobi):not(.meta):not(.cislo),.pul-txt p:not(.kick){{font-family:'EB Garamond',Georgia,serif;font-weight:400}}
 .dozvuk a{{color:#D3A166}}
 .sio{{max-width:460px;width:100%;margin-inline:auto}}.sio .f{{background:#F8EFE3;color:#3F372D;border:1px solid #EBDCC8;border-radius:16px;padding:clamp(26px,4vw,40px);text-align:center;font-family:'EB Garamond',Georgia,serif}}

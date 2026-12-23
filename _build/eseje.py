@@ -14,26 +14,26 @@ def ven(u): return u if u.startswith('http') else '../../'+u
 def radky(t):
     t=html.escape(t,quote=False); t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t); t=re.sub(r'\*(.+?)\*',r'<em>\1</em>',t)
     t=re.sub(r'(https?://[^\s<]+)',r'<a href="\1">\1</a>',t); return t.replace('\n','<br>')
-zakl=re.search(r'<style>\n:root.*?</style>',idx,re.S)[0]; top=re.search(r'<style>\n\.top\{.*?</style>',idx,re.S)[0]
-hl=re.search(r'<header class="top ui">.*?</header>',idx,re.S)[0].replace('src="assets/','src="../../assets/').replace('<a href="#" aria-current="page">','<a href="../../index.html" aria-current="true">')
-sio='\n'.join(l for l in idx.split('\n') if l.startswith('.sio')); fcss=re.search(r'^footer\{.*$',idx,re.M)[0]; pata=re.search(r'<footer class="ui">.*?</footer>',idx,re.S)[0]
+zakl=re.search(r'<style>\n:root.*?</style>',idx,re.S)[0]; top=''
+hl=re.search(r'<header class="top">.*?</header>',idx,re.S)[0].replace('src="assets/','src="../../assets/').replace('<a href="#" aria-current="page">','<a href="../../index.html" aria-current="true">')
+sio='\n'.join(l for l in idx.split('\n') if l.startswith('.sio')); fcss=''; pata=re.search(r'<footer class="pata">.*?</footer>',idx,re.S)[0].replace('src="assets/','src="../../assets/')
 form=re.search(r'<div class="sio" data-sio="letter">.*?</form></div>',idx,re.S)[0]
 MES='January February March April May June July August September October November December'.split()
 CSS='''<style>
-.es{padding-block:clamp(18px,3vw,40px) clamp(50px,6vw,80px)}.es h1{font-size:clamp(38px,5.6vw,76px);max-width:15em;margin:0 0 18px}.es .st{font:italic 400 clamp(21px,2vw,28px)/1.4 'Playfair Display',serif;color:var(--coal);max-width:none}
-.es .me{margin:18px 0 clamp(22px,3vw,36px);color:var(--coal);font-size:16px}.es .me a{color:var(--gold);text-underline-offset:4px;margin-left:14px}
-.es>.ob{height:clamp(240px,43vw,600px);overflow:hidden}
-.tx{max-width:820px;margin:clamp(34px,5vw,64px) auto 0;font-size:clamp(20px,1.55vw,22px);line-height:1.62}.tx p{margin:0 0 1.05em}.tx h2{font-size:clamp(27px,2.7vw,38px);margin:1.6em 0 .65em}
+.es{padding-block:40px 60px}.es h1{margin:0 0 14px}.es .st{font-size:20px;line-height:33px;max-width:760px}
+.es .me{margin:10px 0 28px;color:var(--coal);font-size:15px}.es .me a{color:var(--gold);text-underline-offset:4px;margin-left:14px}
+.es>.ob{height:clamp(230px,46vw,500px);overflow:hidden}
+.tx{max-width:760px;margin:44px 0 0}.tx p{margin:0 0 1.05em}.tx h2{margin:44px 0 16px}
 .tx .uv{font-size:1.08em;color:var(--coal)}.tx .ini{width:3.35em;height:auto;float:left;margin:.3em .38em .05em 0}.tx .prvni{min-height:3.7em}.tx hr{border:0;border-top:1px solid #BFB9AE;width:120px;margin:2.2em 0}
-.tx blockquote{margin:1.6em 0;padding:0;font:italic 400 clamp(22px,2.1vw,29px)/1.45 'Playfair Display',serif;color:var(--gold)}
-.vi{max-width:1000px;margin:clamp(40px,5vw,64px) auto 0}.vi h2{margin-bottom:20px}
+.tx blockquote{margin:1.6em 0;padding:0;font:italic 400 24px/1.45 'Playfair Display',serif;color:var(--zl)}
+.vi{margin:50px 0 0}.vi h2{margin-bottom:20px}
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;overflow:hidden;background:#1C1A17;color:#fff;text-decoration:none}.yt img{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.6,.3,1)}.yt:hover img{transform:scale(1.02)}.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,14,.05) 40%,rgba(18,16,14,.72))}
 .yt i{position:absolute;z-index:1;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:#F2EFEA;transition:background .2s}.yt:hover i{background:#D3A166}.yt i::after{content:"";position:absolute;left:33px;top:25px;border:solid transparent;border-width:17px 0 17px 27px;border-left-color:#22252A}
 .yt span{position:absolute;z-index:1;left:22px;bottom:18px;font:400 16px/1.4 'Source Sans 3',sans-serif}
-.zdr{max-width:820px;margin:56px auto 0;padding-top:26px;border-top:1px solid #BFB9AE;font-size:18px;line-height:1.5;color:var(--coal);overflow-wrap:anywhere}.zdr h2{font-size:25px;margin-bottom:16px;color:var(--ink)}.zdr p{margin-bottom:.7em}
-.zdr+.ved,.vi+.ved,.tx+.ved{max-width:820px;margin:44px auto 0;font-size:20px}.ved a{color:var(--gold);text-underline-offset:4px}
+.zdr{max-width:760px;margin:50px 0 0;padding-top:26px;border-top:1px solid #BFB9AE;font-size:16px;line-height:26px;color:var(--coal);overflow-wrap:anywhere}.zdr h2{font-size:24px;margin-bottom:14px}.zdr p{margin-bottom:.7em}
+.zdr+.ved,.vi+.ved,.tx+.ved{max-width:760px;margin:40px 0 0}.ved a{color:var(--gold);text-underline-offset:4px}
 .list{background:var(--dark);padding:clamp(44px,6vw,84px) var(--g)}
-.dal{padding-block:clamp(48px,6vw,84px)}.dal h2{margin-bottom:26px}.dal .dv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dal a.k{background:var(--paper2);text-decoration:none;display:block}.dal .k .ob{height:clamp(200px,24vw,330px);overflow:hidden}.dal .k div+div{padding:20px 24px 26px}.dal .k small{font:400 15px/1.4 'Source Sans 3',sans-serif;color:var(--coal)}.dal .k b{display:block;font:400 clamp(24px,2.2vw,32px)/1.2 'Playfair Display',serif;margin:4px 0 8px}.dal .k:hover b{color:var(--gold)}.zp{margin-top:28px;font-size:20px}.zp a{color:var(--gold);text-underline-offset:4px}
+.dal{padding-block:56px}.dal h2{margin-bottom:26px}.dal .dv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dal a.k{background:var(--paper2);text-decoration:none;display:block}.dal .k .ob{height:clamp(200px,24vw,260px);overflow:hidden}.dal .k div+div{padding:20px 24px 26px}.dal .k small{font:400 15px/1.4 'Source Sans 3',sans-serif;color:var(--coal)}.dal .k b{display:block;font:400 22px/1.24 'Playfair Display',serif;margin:4px 0 8px}.dal .k:hover b{color:var(--gold)}.zp{margin-top:26px}.zp a{color:var(--gold);text-underline-offset:4px}
 @media(max-width:640px){.dal .dv{grid-template-columns:minmax(0,1fr)}.es .me a{display:block;margin:6px 0 0}}
 </style>'''
 for f,(i,d) in E.items():
@@ -67,11 +67,11 @@ for f,(i,d) in E.items():
 <meta name="theme-color" content="#F2EFEA">
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/web.css">
 <script type="application/ld+json">{ld}</script>
 {zakl}
 </head>
 <body>
-{top}
 {hl}
 {CSS}
 <main><article class="es w"><h1>{a(w['t'])}</h1><p class="st">{a(w['s'])}</p><p class="me ui">Daniel Paulus, {dat}, {w['min']} min read{video}</p>
@@ -88,9 +88,6 @@ for f,(i,d) in E.items():
 <section class="list" id="letter">{form}</section>
 <section class="dal w"><h2>Read next</h2><div class="dv">{kar}</div><p class="zp"><a href="../../index.html">Back to Explore</a></p></section>
 </main>
-<style>
-{fcss}
-</style>
 {pata}
 <script src="../../forms.js"></script>
 <script src="../../video.js"></script>

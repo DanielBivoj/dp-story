@@ -36,9 +36,9 @@ open(C+'404.html','w',encoding='utf8').write('<!DOCTYPE html><html lang="en-GB">
 open('/home/claude/dp-story/_redirects','w').write('/explore/* https://explore.danielpaulus.net/:splat 301\n/explore https://explore.danielpaulus.net/ 301\n')
 # skripty s otiskem obsahu, aby si prohlížeč nedržel starou verzi
 import hashlib
-for x in ['works.js','forms.js','video.js']:
+for x in ['works.js','forms.js','video.js','assets/web.css']:
     h=hashlib.md5(open(C+x,'rb').read()).hexdigest()[:8]
     for f in glob.glob(C+'**/*.html',recursive=True):
-        s=open(f,encoding='utf8').read(); n=re.sub(r'(src="(?:\.\./)*'+re.escape(x)+r')"',r'\1?'+h+'"',s)
+        s=open(f,encoding='utf8').read(); n=re.sub(r'((?:src|href)="(?:\.\./)*'+re.escape(x)+r')"',r'\1?'+h+'"',s)
         if n!=s: open(f,'w',encoding='utf8').write(n)
 print(sorted(urls))

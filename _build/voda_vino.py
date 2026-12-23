@@ -2,9 +2,9 @@
 import re,os,shutil,json,html as H
 R='/home/claude/library/'; SRC='/home/claude/paulus-cz/nez-se-voda-promeni-ve-vino/assets/'; OUT=R+'water-to-wine/'
 idx=open(R+'index.html',encoding='utf8').read()
-zakl=re.search(r'<style>\n:root.*?</style>',idx,re.S)[0]; top=re.search(r'<style>\n\.top\{.*?</style>',idx,re.S)[0]
-hl=re.search(r'<header class="top ui">.*?</header>',idx,re.S)[0].replace('src="assets/','src="../assets/').replace('<a href="#" aria-current="page">','<a href="../index.html" aria-current="true">')
-sio='\n'.join(l for l in idx.split('\n') if l.startswith('.sio')); fcss=re.search(r'^footer\{.*$',idx,re.M)[0]; pata=re.search(r'<footer class="ui">.*?</footer>',idx,re.S)[0]
+zakl=re.search(r'<style>\n:root.*?</style>',idx,re.S)[0]; top=''
+hl=re.search(r'<header class="top">.*?</header>',idx,re.S)[0].replace('src="assets/','src="../assets/').replace('<a href="#" aria-current="page">','<a href="../index.html" aria-current="true">')
+sio='\n'.join(l for l in idx.split('\n') if l.startswith('.sio')); fcss=''; pata=re.search(r'<footer class="pata">.*?</footer>',idx,re.S)[0].replace('src="assets/','src="../assets/')
 form=re.search(r'<div class="sio" data-sio="letter">.*?</form></div>',idx,re.S)[0]
 T='Before the Water Turns to Wine'; D='What happened once Christmas was over? A story about time, effort and grace.'; U='https://explore.danielpaulus.net/water-to-wine/'
 def obr(cls,f,veta,zdroj,alt): return f'</div><figure class="{cls}"><img src="assets/{f}.webp" alt="{alt}" loading="lazy"><figcaption><b>{veta}</b>{zdroj}</figcaption></figure><div class="tx">'
@@ -46,22 +46,22 @@ TELO=f'''<div class="tx">
 CSS='''<style>
 .hero{position:relative;min-height:min(92svh,900px);background:#0d0b09;display:flex;align-items:flex-end;overflow:hidden}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,8,6,.92),rgba(10,8,6,.62) 32%,transparent 64%),linear-gradient(90deg,rgba(10,8,6,.5),transparent 60%)}
-.hero .t{position:relative;margin-block:0;z-index:2;width:100%;padding-block:120px clamp(36px,6vh,70px);color:#F6EFE2}.hero h1{font-size:clamp(46px,7.6vw,108px);line-height:1;letter-spacing:-.015em;max-width:9.5em;margin:0 0 20px;text-wrap:balance}
-.hero .st{font:italic 400 clamp(21px,2vw,28px)/1.4 'Playfair Display',serif}.hero .me{margin-top:20px;font-size:16px;color:#E4D8C4}.hero .ob-k{margin-top:6px;font-size:15px;color:#C9BBA6;max-width:none}
-.tx{max-width:820px;margin:0 auto;padding:0 var(--g);font-size:clamp(20px,1.55vw,22px);line-height:1.62}.tx p{margin:0 0 1.05em;text-wrap:pretty}article{padding-top:clamp(48px,6vw,90px)}
-.tx h2{font-size:clamp(31px,3.4vw,46px);line-height:1.14;margin:clamp(48px,6vw,80px) 0 .6em;text-wrap:balance}
-.p1{font:400 clamp(24px,2.4vw,31px)/1.42 'Playfair Display',serif;min-height:3.9em}.p1 .ini{width:3.5em;height:auto;float:left;margin:.18em .3em 0 0}
-.velka{background:var(--dark);color:#F6EFE2;margin:clamp(48px,6vw,84px) 0;padding:clamp(60px,9vw,130px) 24px;text-align:center;font:400 clamp(30px,4.6vw,60px)/1.2 'Playfair Display',serif}.velka p{max-width:17em;margin:0 auto;text-wrap:balance}
-figure{margin:clamp(40px,5.5vw,76px) auto}figcaption{font:400 16px/1.5 'Source Sans 3',sans-serif;color:var(--coal)}figcaption b{display:block;font:400 clamp(20px,1.6vw,23px)/1.42 'Playfair Display',serif;color:var(--ink);margin-bottom:8px}
-.siroky{max-width:1240px;padding:0 clamp(0px,3vw,40px)}.siroky img,.vedle img{width:100%;height:auto}.siroky figcaption{max-width:820px;margin:20px auto 0;padding:0 var(--g)}
-.vedle{max-width:1180px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end;padding:0 var(--g)}
+.hero .t{position:relative;margin-block:0;z-index:2;width:100%;padding-block:120px clamp(36px,6vh,70px);color:#F6EFE2}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.06;color:#F6EFE2;max-width:9.5em;margin:0 0 16px}
+.hero .st{font-size:20px;line-height:33px}.hero .me{margin-top:12px;font-size:15px;color:#E4D8C4}.hero .ob-k{margin-top:2px;font-size:13px;color:#C9BBA6;max-width:none}
+.tx{max-width:960px;margin:0 auto;padding:0 10px}.tx>*{max-width:760px}@media(max-width:989px){.tx{padding:0 var(--g)}}.tx p{margin:0 0 1.05em;text-wrap:pretty}article{padding-top:clamp(48px,6vw,90px)}
+.tx h2{margin:52px 0 16px}
+.p1{font-size:20px;line-height:33px;min-height:104px}.p1 .ini{width:96px;height:auto;float:left;margin:4px 14px 0 0}
+.velka{background:var(--dark);color:#F6EFE2;margin:clamp(48px,6vw,84px) 0;padding:clamp(60px,9vw,130px) 24px;text-align:center;font:400 clamp(26px,3.6vw,46px)/1.25 'Playfair Display',serif}.velka p{max-width:17em;margin:0 auto;text-wrap:balance}
+figure{margin:clamp(40px,5.5vw,76px) auto}figcaption{font:400 16px/1.5 'Source Sans 3',sans-serif;color:var(--coal)}figcaption b{display:block;font:400 20px/1.45 'Playfair Display',serif;color:var(--ink);margin-bottom:8px}
+.siroky{max-width:960px;padding:0 10px}.siroky img,.vedle img{width:100%;height:auto}.siroky figcaption{max-width:760px;margin:18px 0 0}
+.vedle{max-width:960px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end;padding:0 10px}@media(max-width:989px){.siroky,.vedle{padding:0 var(--g)}}
 .zoom{height:320vh;position:relative;background:#15110d;margin:clamp(48px,6vw,84px) 0}.zoom .okno{position:sticky;top:0;height:100svh;overflow:hidden}
 .zoom .pl{position:absolute;left:0;top:0;transform-origin:0 0;width:1340px;height:899px;will-change:transform}.zoom .pl img{position:absolute;max-width:none}.zoom .pl .a{width:100%;height:100%}.zoom .pl .b{left:62.8%;top:63.5%;width:37.2%;height:36.5%}
 .zoom .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 22px 34px;background:linear-gradient(0deg,rgba(12,9,7,.92),rgba(12,9,7,.6) 60%,transparent);color:#F6EFE2;text-align:center;transition:opacity .5s;opacity:0}.zoom .cap.je{opacity:1}.zoom .cap p{margin:0 auto;max-width:30em;font:400 clamp(21px,2.2vw,29px)/1.4 'Playfair Display',serif;text-wrap:balance}.zoom .cap small{display:block;margin-top:10px;font:400 16px/1.4 'Source Sans 3',sans-serif;color:#CDBEA8}
-.otazky{background:var(--paper2);margin-top:clamp(60px,8vw,110px);padding:clamp(52px,7vw,96px) 0}.otazky .tx h2{margin-top:0}.otazky ol{list-style:none;margin:0;padding:0}.otazky li{font:400 clamp(23px,2.4vw,31px)/1.36 'Playfair Display',serif;padding:22px 0;border-top:1px solid #BFB9AE}.otazky li:last-child{border-bottom:1px solid #BFB9AE}.otazky .o{margin:26px 0 0}.otazky .o a{color:#83572A;text-underline-offset:4px}
-.zdr{max-width:820px;margin:0 auto;padding:clamp(44px,5vw,70px) var(--g);font-size:18px;line-height:1.5;color:var(--coal)}.zdr h2{font-size:25px;margin-bottom:16px;color:var(--ink)}.zdr p{margin-bottom:.7em}
+.otazky{background:var(--paper2);margin-top:clamp(60px,8vw,110px);padding:clamp(52px,7vw,96px) 0}.otazky .tx h2{margin-top:0}.otazky ol{list-style:none;margin:0;padding:0}.otazky li{font:400 21px/1.45 'Playfair Display',serif;padding:22px 0;border-top:1px solid #BFB9AE}.otazky li:last-child{border-bottom:1px solid #BFB9AE}.otazky .o{margin:26px 0 0}.otazky .o a{color:#83572A;text-underline-offset:4px}
+.zdr{max-width:960px;margin:0 auto;padding:48px 10px;font-size:16px;line-height:26px;color:var(--coal)}.zdr h2{font-size:24px;margin-bottom:14px}.zdr>*{max-width:760px}@media(max-width:989px){.zdr{padding-inline:var(--g)}}.zdr p{margin-bottom:.7em}
 .list{background:var(--dark);padding:clamp(44px,6vw,84px) var(--g)}
-.dal{padding-block:clamp(48px,6vw,84px)}.dal h2{margin-bottom:26px}.dal .dv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dal a.k{background:var(--paper2);text-decoration:none;display:block}.dal .k .ob{height:clamp(200px,24vw,330px);overflow:hidden}.dal .k div+div{padding:20px 24px 26px}.dal .k small{font:400 15px/1.4 'Source Sans 3',sans-serif;color:var(--coal)}.dal .k b{display:block;font:400 clamp(24px,2.2vw,32px)/1.2 'Playfair Display',serif;margin:4px 0 8px}.dal .k:hover b{color:var(--gold)}.zp{margin-top:28px;font-size:20px}.zp a{color:var(--gold);text-underline-offset:4px}
+.dal{padding-block:56px}.dal h2{margin-bottom:26px}.dal .dv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dal a.k{background:var(--paper2);text-decoration:none;display:block}.dal .k .ob{height:clamp(200px,24vw,260px);overflow:hidden}.dal .k div+div{padding:20px 24px 26px}.dal .k small{font:400 15px/1.4 'Source Sans 3',sans-serif;color:var(--coal)}.dal .k b{display:block;font:400 22px/1.24 'Playfair Display',serif;margin:4px 0 8px}.dal .k:hover b{color:var(--gold)}.zp{margin-top:26px}.zp a{color:var(--gold);text-underline-offset:4px}
 @media(max-width:760px){.hero{min-height:88svh}.hero>img{height:68%;object-position:84% 100%}.hero::after{background:linear-gradient(0deg,#0d0b09 32%,rgba(13,11,9,.72) 44%,transparent 62%)}.vedle{grid-template-columns:minmax(0,1fr)}.zoom{height:240vh}.dal .dv{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.zoom,.zoom .okno{height:auto;position:static}.zoom .pl{position:relative;width:100%;height:auto;transform:none!important}.zoom .pl .a{position:static;width:100%;height:auto}.zoom .pl .b,.zoom .cap:first-of-type{display:none}.zoom .cap{position:static;opacity:1;padding-top:24px}}
 </style>'''
@@ -88,11 +88,11 @@ html=f'''<!DOCTYPE html>
 <meta name="theme-color" content="#F2EFEA">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/web.css">
 <script type="application/ld+json">{ld}</script>
 {zakl}
 </head>
 <body>
-{top}
 {hl}
 {CSS}
 <main><div class="hero"><img src="assets/runge.webp" srcset="assets/runge-m.webp 860w, assets/runge.webp 1800w" sizes="(max-width:760px) 860px, 100vw" fetchpriority="high" alt="Dawn over a landscape. A child reaches towards the light, with Mary and Joseph beside him"><div class="t w"><h1>{T}</h1><p class="st">On time, effort and grace</p><p class="me ui">Daniel Paulus, for the New Year 2027, 6 min read</p><p class="ob-k ui">Painting: Philipp Otto Runge, Rest on the Flight into Egypt, 1805 to 1806. Hamburger Kunsthalle.</p></div></div>
@@ -105,9 +105,6 @@ html=f'''<!DOCTYPE html>
 <section class="list" id="letter">{form}</section>
 <section class="dal w"><h2>Read next</h2><div class="dv">{k('../green-knight/index.html','knight','50% 20%','Story, 12 min','The Green Knight','Gawain makes two promises and can keep only one of them.')}{k('../essays/christmas-and-the-birth-of-light/index.html','nativity','60% 42%','Essay, 10 min','Christmas and the Birth of Light','What an icon of the Nativity can tell us at the darkest time of the year.')}</div><p class="zp"><a href="../index.html">Back to Explore</a></p></section>
 </main>
-<style>
-{fcss}
-</style>
 {pata}
 {JS}
 <script src="../forms.js"></script>
