@@ -2,7 +2,7 @@
 
 Jung spent decades studying yoga, writing about it with genuine admiration, and warning Western practitioners against it in the same breath.
 
-His respect for the tradition was real. So was his skepticism. And the skepticism, in at least four specific ways, was wrong.
+His respect for the tradition was real. So was his scepticism. And the scepticism, in at least four specific ways, was wrong.
 
 ## What he got right first
 
@@ -30,11 +30,11 @@ Jung’s insistence on radical difference was, in part, a theoretical necessity.
 
 His position was that Westerners are constitutionally unsuited for practices developed in the East. That we lack the psychic foundation, the cultural preparation, the instinctual relationship to nature that would make these methods safe. Indians, by contrast, are apparently fine.
 
-This framing flatters neither side. It essentializes both.
+This framing flatters neither side. It essentialises both.
 
-Jung’s knowledge of Indian sources was genuine but selective. He engaged with certain texts and certain interpretations while remaining largely outside the living transmission of the traditions he was analyzing. This matters because tradition is not identical to text. What gets lost in reading without practice is what actually determines whether a method is dangerous or not. Context, relationship, gradual approach, the presence of someone who actually knows the terrain.
+Jung’s knowledge of Indian sources was genuine but selective. He engaged with certain texts and certain interpretations while remaining largely outside the living transmission of the traditions he was analysing. This matters because tradition is not identical to text. What gets lost in reading without practice is what actually determines whether a method is dangerous or not. Context, relationship, gradual approach, the presence of someone who actually knows the terrain.
 
-We are also in a different situation than Jung was. Access to primary texts, to serious scholarship, to practitioners with genuine lineage transmission has changed dramatically. There is now a substantial body of research on the effects of meditation, breathwork, and energy practices across different cultural populations. The findings consistently point toward universality, not cultural specificity. The condition for safe and genuine practice is not cultural origin. It is depth of engagement. A practitioner willing to move past the surface layer of postural yoga as it appears in Western fitness studios will encounter the same psychological territory the tradition has always described.
+We are also in a different situation than Jung was. Access to primary texts, to serious scholarship, to practitioners with genuine lineage transmission has changed dramatically. There is now a substantial body of research on the effects of meditation, breathwork, and energy practices across different cultural populations. The findings consistently point towards universality, not cultural specificity. The condition for safe and genuine practice is not cultural origin. It is depth of engagement. A practitioner willing to move past the surface layer of postural yoga as it appears in Western fitness studios will encounter the same psychological territory the tradition has always described.
 
 And here is the asymmetry that is hard to explain away. Jung developed active imagination as the Western equivalent of Eastern meditation and considered it safe for Western practitioners. But he was also explicit that the method “is not without its dangers and should, if possible, not be employed except under expert supervision.” Without proper guidance, he warned, archetypal contents “can overpower the conscious mind and take possession of the personality.”
 
@@ -50,7 +50,7 @@ The traditions disagree. Categorically.
 
 What remains in deep meditative states is not the absence of awareness but its purification. When ordinary mental modifications dissolve, what remains is pure consciousness, the witness, what Sanskrit calls *sakshi*. The *Annapurna Upanishad* defines *samadhi* as a state in which consciousness is fully illumined. *Nirvikalpa samadhi* is the precise opposite of sleep: in sleep, the mind is absorbed in darkness; in *nirvikalpa samadhi*, the illusion of ego dissolves but the state itself is permeated by pure light of consciousness.
 
-Jung never experienced this. That is not a criticism. But it meant he was theorizing from the outside, using categories that were not adequate to the phenomenon. The man who insisted on direct experience over inherited dogma made his most significant error in a domain where he had no direct experience.
+Jung never experienced this. That is not a criticism. But it meant he was theorising from the outside, using categories that were not adequate to the phenomenon. The man who insisted on direct experience over inherited dogma made his most significant error in a domain where he had no direct experience.
 
 ## Mistake four: the target had already moved
 
@@ -68,7 +68,7 @@ The question Jung was circling but couldn’t quite answer is still live. What d
 
 He gave us a partial answer. Transmission matters. Context matters. The presence of someone who knows the terrain matters. He just applied these insights inconsistently, protecting his own method while dismissing the one that came from elsewhere.
 
-That is a recognizably human error. It doesn’t diminish what he built. It just means we don’t have to repeat it.
+That is a recognisably human error. It doesn’t diminish what he built. It just means we don’t have to repeat it.
 
 ## A reflection to try
 

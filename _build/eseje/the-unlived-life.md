@@ -2,13 +2,13 @@
 
 A man in his early forties walks into therapy. By every external measure he has succeeded. The career is built, the marriage is intact, the mortgage is being paid on time. There is nothing wrong with his life that an outside observer could name.
 
-He cannot get out of bed. He has begun to drink earlier in the day. He is angry at his wife for reasons he cannot articulate. He has started fantasizing about a sudden departure: a different city, a different woman, a different version of himself.
+He cannot get out of bed. He has begun to drink earlier in the day. He is angry at his wife for reasons he cannot articulate. He has started fantasising about a sudden departure: a different city, a different woman, a different version of himself.
 
 He does not want a sports car. He wants something he cannot name.
 
 ## The wrong diagnosis
 
-The dominant cultural reading of this moment is that something has gone wrong. The patient is depressed, the marriage has failed, the career was always hollow. There is some external variable to identify and adjust. More therapy, more medication, more optimization. A morning routine to fix the energy. A coach to clarify the direction. A side project to inject meaning back into the structure.
+The dominant cultural reading of this moment is that something has gone wrong. The patient is depressed, the marriage has failed, the career was always hollow. There is some external variable to identify and adjust. More therapy, more medication, more optimisation. A morning routine to fix the energy. A coach to clarify the direction. A side project to inject meaning back into the structure.
 
 This reading is precisely backwards.
 
@@ -30,7 +30,7 @@ By midlife, ahamkara is exhausted. It has done what it was designed to do. The c
 
 ## The signal
 
-I find that most people, when this transition begins, do exactly what the surrounding culture trains them to do. They work harder, optimize, take a course on better habits. They explain to themselves that something has gone wrong and needs fixing.
+I find that most people, when this transition begins, do exactly what the surrounding culture trains them to do. They work harder, optimise, take a course on better habits. They explain to themselves that something has gone wrong and needs fixing.
 
 This is the wrong diagnosis at the level of the diagnosis itself. The signal is not pointing at the structure. The signal is the structure announcing that its task is complete.
 
@@ -38,7 +38,7 @@ I do not mean this as a dismissal of difficulty. The depression of midlife is re
 
 The question changes. In the morning, the operative question was what do I want to achieve. In the afternoon, the operative question becomes what does my life want from me. This is not a clever rewording. It is a different orientation entirely.
 
-The morning question puts the small self at the center. The afternoon question removes it.
+The morning question puts the small self at the centre. The afternoon question removes it.
 
 ## The question changes
 
@@ -48,13 +48,13 @@ The Bhagavad Gita names what has to dissolve: the conviction that one is the doe
 
 The Ashtavakra Gita is even more direct. King Janaka, the wise ruler, sits with the sage Ashtavakra. He has succeeded at every external level, and yet he suffers. The sage tells him: you have been bitten by the black snake of egotism, which is why you think yourself the doer. Drink the nectar of the conviction that you are not the doer, and be happy.
 
-The same recognition emerges in analytical psychology by a different route. The small self is not the operator it imagined itself to be. That the work of the second half is not to drive the small self harder, but to relax its grip enough that something larger can begin to organize the life.
+The same recognition emerges in analytical psychology by a different route. The small self is not the operator it imagined itself to be. That the work of the second half is not to drive the small self harder, but to relax its grip enough that something larger can begin to organise the life.
 
 This is not passivity. It is the opposite of passivity. The person whose ahamkara has loosened is more responsive, not less. They act with more accuracy, not less. They simply do not require the action to be authored by an “I.”
 
 ## The deeper move
 
-The most common failure mode of midlife in the contemporary West is to mistake the call for a different orientation as a call to a different situation. The career feels stale; therefore, change careers. The marriage feels empty; therefore, get divorced. The country feels suffocating; therefore, move. Sometimes these are correct. More often they are the same small self executing a familiar program in a new costume.
+The most common failure mode of midlife in the contemporary West is to mistake the call for a different orientation as a call to a different situation. The career feels stale; therefore, change careers. The marriage feels empty; therefore, get divorced. The country feels suffocating; therefore, move. Sometimes these are correct. More often they are the same small self executing a familiar programme in a new costume.
 
 The deeper move is harder. It is to remain in approximately the same situation while becoming a different relation to it. To keep doing the work, but no longer be the one performing it. To stay in the marriage, but stop demanding that the marriage prop up an identity. To stay in the career, but stop using the career as evidence that one is succeeding at being oneself.
 
@@ -66,7 +66,7 @@ There is a part of this that is not pleasant to write down. The cost of the morn
 
 This is not a flaw in the design. It is the design. The capacities that were left out have to be invited back in if the second half is to have any depth. The depression is the doorway.
 
-What is required is not optimization. It is descent. A willingness to sit with what was suppressed for forty years, to grieve what was missed, and to bring back into consciousness what was paid as the price of the morning.
+What is required is not optimisation. It is descent. A willingness to sit with what was suppressed for forty years, to grieve what was missed, and to bring back into consciousness what was paid as the price of the morning.
 
 This is shadow work. It has been called many things across many traditions. The structure is identical wherever it has been honestly described.
 
@@ -74,7 +74,7 @@ This is shadow work. It has been called many things across many traditions. The 
 
 I do not believe the midlife crisis is a malfunction. I believe it is the most lawful and intelligent process in a person’s psychological life. It is the moment at which the small self, having succeeded at its task, is asked to step aside so that something larger can take over.
 
-Most people refuse the invitation. They build faster, optimize harder, medicate the symptoms. They divorce, remarry, restructure. They die at seventy, somewhat earlier or somewhat later, having lived only the morning.
+Most people refuse the invitation. They build faster, optimise harder, medicate the symptoms. They divorce, remarry, restructure. They die at seventy, somewhat earlier or somewhat later, having lived only the morning.
 
 The minority who accept the invitation enter the afternoon. The afternoon is shorter than the morning, and quieter, and harder to describe. It does not produce the same kind of accomplishment. It produces something else.
 

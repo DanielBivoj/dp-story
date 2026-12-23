@@ -72,7 +72,7 @@ The same principle appears in the Indian yantra. From the bindu, the central poi
 
 There is another psychological consequence that I consider even more important.
 
-Jung used the Heraclitean term **enantiodromia** to describe the tendency of an extreme one-sided position eventually to produce movement toward its opposite. When one attitude dominates consciousness for too long, what has been excluded does not disappear. It gathers energy and eventually returns.
+Jung used the Heraclitean term **enantiodromia** to describe the tendency of an extreme one-sided position eventually to produce movement towards its opposite. When one attitude dominates consciousness for too long, what has been excluded does not disappear. It gathers energy and eventually returns.
 
 A society that begins to treat boundaries as inherently suspicious creates a hunger for boundaries. A society that weakens common identity creates a hunger for identity. A society that sees authority primarily as oppression can eventually create a hunger for strong authority.
 
