@@ -444,16 +444,13 @@ img{max-width:100%;}
 .pata-mriz .odber-f-p{font-size:12px}
 @media (max-width:860px){.pata-mriz{grid-template-columns:1fr;gap:26px}}
 </style>
+<link rel="stylesheet" href="../assets/web.css?5e406c02">
 <style>
 /* Daniel Paulus */
-.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--g)}
-.top img{width:210px;height:auto}.top nav{display:flex;gap:26px}.top nav a{text-decoration:none;font-size:16px;padding:12px 0}.top nav a:hover,.top [aria-current]{color:var(--gold)}
-@media(max-width:760px){.top{flex-direction:column;gap:4px;padding-block:16px 6px}.top img{width:170px}.top nav{gap:16px}.top nav a{font-size:15px}}
-.top{--g:clamp(18px,4vw,56px);--gold:#9A6B33;position:fixed;inset:0 0 auto;z-index:60;background:#F2EFEA;color:#22252A;font:400 15px/1.55 'Source Sans 3',system-ui,sans-serif;letter-spacing:0;transition:transform .35s}
-@media(min-width:761px){body{padding-top:88px}#dolu{margin-bottom:88px}}
-.top.skryta{transform:translateY(-101%)}.top a:not([aria-current]):not(:hover){color:inherit}.top img{display:block;object-fit:cover}
-.pata{border-top:1px solid #D6D3CC;background:#F2EFEA;color:#22252A;padding:34px 0 46px;font:400 15px/1.55 'Source Sans 3',system-ui,sans-serif;letter-spacing:0;text-align:left}
-.pata .w{max-width:1360px;margin:auto;padding-inline:clamp(18px,4vw,56px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}.pata a{color:inherit;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:8px 0;margin-right:20px}.pata p{margin:0}
+
+#hlava{position:fixed;inset:0 0 auto;transition:transform .35s}
+body{padding-top:107px}#dolu{margin-bottom:107px}@media(max-width:767px){body{padding-top:56px}#dolu{margin-bottom:56px}}
+#hlava.skryta{transform:translateY(-101%)}
 .in p:not(.kick):not(.znak-popis):not(.odber-f-p):not(.posledni),.txt p:not(.kick):not(.velka):not(.obdobi):not(.meta):not(.cislo),.pul-txt p:not(.kick){font-family:'EB Garamond',Georgia,serif;font-weight:400}
 .dozvuk a{color:#D3A166}
 .sio{max-width:460px;width:100%;margin-inline:auto}.sio .f{background:#F8EFE3;color:#3F372D;border:1px solid #EBDCC8;border-radius:16px;padding:clamp(26px,4vw,40px);text-align:center;font-family:'EB Garamond',Georgia,serif}
@@ -498,7 +495,7 @@ img{max-width:100%;}
 <div class="pruh" id="pruh" aria-hidden="true"></div>
 
 
-<header class="top ui" id="hlava"><a href="https://www.danielpaulus.net/"><img src="../assets/logo.png" alt="Daniel Paulus" width="1040" height="95"></a><nav aria-label="Main"><a href="https://www.danielpaulus.net/about">About</a><a href="https://www.danielpaulus.net/work">Work</a><a href="/" aria-current="true">Explore</a><a href="https://www.danielpaulus.net/teachings">Teachings</a><a href="https://www.danielpaulus.net/contact">Contact</a></nav></header>
+<header class="top" id="hlava"><div><a href="https://www.danielpaulus.net/"><img src="../assets/logo.png" alt="Daniel Paulus" width="1040" height="95"></a><nav aria-label="Main" id="menu"><a href="https://www.danielpaulus.net/about">About</a><a href="https://www.danielpaulus.net/work">Work</a><a href="/" aria-current="true">Explore</a><a href="https://www.danielpaulus.net/teachings">Teachings</a><a href="https://www.danielpaulus.net/contact">Contact</a></nav><button type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.closest('.top').classList.toggle('open'))"><i></i></button></div></header>
 <nav class="kapitoly" id="kapitoly" aria-label="Scenes">
   <button type="button" data-k="hostina"><span>The feast</span></button>
   <button type="button" data-k="rytir"><span>The Green Knight</span></button>
@@ -940,7 +937,7 @@ img{max-width:100%;}
 </section>
 
 </main>
-<footer class="ui pata"><div class="w"><div><a href="https://www.danielpaulus.net/">danielpaulus.net</a><a href="https://www.instagram.com/danielpaulus.depth/">Instagram</a><a href="https://www.youtube.com/@daniel.paulus">YouTube</a><a href="https://danielpaulus.substack.com/">Substack</a><a href="mailto:info@danielpaulus.net">info@danielpaulus.net</a></div><p style="padding:8px 0">© 2026 Daniel Paulus</p></div></footer>
+<footer class="pata"><img src="../assets/logo.png" alt="Daniel Paulus" width="1040" height="95" loading="lazy"><p class="pod">Depth Psychology &amp; Vedic Traditions</p><div><p><b>Navigation</b><a href="https://www.danielpaulus.net/about">About</a><a href="https://www.danielpaulus.net/work">Work</a><a href="https://explore.danielpaulus.net/">Explore</a><a href="https://www.danielpaulus.net/teachings">Teachings</a></p><p><b>Elsewhere</b><a href="https://danielpaulus.substack.com/">Substack</a><a href="https://www.youtube.com/@daniel.paulus">YouTube</a><a href="https://www.instagram.com/danielpaulus.depth">Instagram</a><a href="https://www.linkedin.com/in/paulusdaniel/">LinkedIn</a></p><p><b>Contact</b><a href="mailto:info@danielpaulus.net">E-mail: info@danielpaulus.net</a><a href="https://www.paulus.yoga/">My work in Czech: paulus.yoga</a></p></div><p class="co">© Daniel Paulus</p></footer>
 
 <script>
 (function(){
