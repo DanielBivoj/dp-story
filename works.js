@@ -3,6 +3,7 @@
 const THEMES={midlife:['the second half of life','second half of life'],inner:['Jung and the inner life','inner life'],yoga:['yoga and meditation','yoga and meditation'],myth:['myth and symbol','myth and symbol'],together:['how we live together','living together'],attention:['attention and beauty','attention and beauty']};
 const FORMS={story:['a story','Story'],essay:['an essay','Essay'],short:['a short text','Short text'],video:['a video','Video'],practice:['a practice','Practice'],photo:['a photograph','Photograph']};
 const WORKS=[
+{id:'water-to-wine',form:'story',t:'Before the Water Turns to Wine',s:'What happened once Christmas was over? On time, effort and grace.',th:['myth','midlife'],min:6,img:'dawn',pos:'75% 80%',url:'water-to-wine/index.html',date:'2027-01-01'},
 {id:'green-knight',form:'story',t:'The Green Knight',s:'Gawain makes two promises and can keep only one of them.',th:['myth','inner'],min:12,img:'knight',pos:'50% 20%',url:'green-knight/index.html',size:'big',date:'2026-12-23'},
 {id:'christmas',form:'essay',t:'Christmas and the Birth of Light',s:'What an icon of the Nativity can tell us at the darkest time of the year.',th:['myth'],min:10,img:'nativity',pos:'60% 42%',url:'essays/christmas-and-the-birth-of-light/index.html',size:'tall',date:'2026-12-19'},
 {id:'good',form:'short',t:'The Good You Do When Nobody Is Watching',th:['together','attention'],min:1,date:'2026-12-18',tone:'dark',text:['A young bird had fallen into a pipe. I got it out. I still don’t know if it lived.','I did everything I could, but not so that anyone would see it.','Being seen and doing something in order to be seen are not the same thing.','What good would you still do if no one ever found out?']},
@@ -14,6 +15,7 @@ const WORKS=[
 {id:'crisis',tm:1,form:'essay',t:'Crisis, Persona and the Second Half of Life',s:'Why a crisis can mark the beginning of a different task in life.',th:['midlife','inner'],min:8,img:'profile',pos:'50% 25%',url:'essays/crisis-persona-and-the-second-half/index.html',size:'tall',date:'2026-09-14'},
 {id:'unlived',form:'essay',t:'The Unlived Life',s:'On midlife, the failure of optimisation, and the question that replaces ‘what do I want?’',th:['midlife','inner'],min:7,img:'water',url:'essays/the-unlived-life/index.html',video:'nu1i5546qWQ',vmin:13,date:'2026-05-14'},
 {id:'clouds',form:'photo',t:'Above the Clouds',s:'Costa Rica, 2026',th:['attention'],min:1,img:'clouds',size:'wide',date:'2026-12-10'},
+{id:'shadow-work',form:'video',t:'Shadow Work as Jung Meant It',s:'Four common mistakes, and what Jung did instead.',th:['inner'],min:17,img:'shadow',pos:'30% 80%',yt:'r2UKJiX3dY8'},
 {id:'complex',form:'short',t:'The Complex Has You',th:['inner','myth'],min:1,date:'2026-11-26',tone:'red',text:['You don’t have a complex. The complex has you.','It is easy to say you have the Ring. In Tolkien’s story it is the other way round: the Ring has you, and everything begins to serve it.','Not every strong emotion means a complex is at work. What deserves attention is the disproportion: a reaction far bigger than the situation.','Which reaction do you keep repeating, even after you thought you understood it?']},
 {id:'jung-yoga',form:'essay',t:'Where Jung Was Wrong About Yoga',s:'Jung spent decades admiring yoga and warning against it. He was right to do both, and wrong about why.',th:['inner','yoga'],min:8,img:'hands',url:'essays/where-jung-was-wrong-about-yoga/index.html',video:'iFX27m4g1D0',vmin:18,date:'2026-04-28'},
 {id:'direction',tm:1,form:'essay',t:'The Direction We Forgot',s:'Why the modern West kept growing wider and forgot that it could also grow upwards.',th:['midlife','myth'],min:9,img:'lake',url:'essays/the-direction-we-forgot/index.html',video:'859aUaXCb8Y',vmin:20,size:'tall',date:'2026-06-18'},
@@ -30,11 +32,12 @@ const WORKS=[
 {id:'beyond-asana',form:'video',t:'Yoga Beyond Asana',s:'A full-length lecture.',th:['yoga'],min:81,img:'walk',pos:'50% 45%',yt:'HFJdsHwlmeg'}
 ];
 /* Aktuální kolekce (Green Knight a Hope jsou přímo v index.html): [dílo, šířka z 12] */
-const COLLECTION=[['christmas',7],['good',5]];
+const COLLECTION=[['water-to-wine',5],['christmas',4],['good',3]];
 /* Výběr po řádcích, každý řádek dává dohromady 12 */
 const ROWS=[
 [['one-inner-world',7],['jung-yoga',5]],
-[['complex',4],['unlived',4],['direction',4]],
+[['shadow-work',7],['complex',5]],
+[['unlived',5],['direction',7]],
 [['clouds',8],['responsibility',4]],
 [['crisis',5],['no-opinion',7]],
 [['birds',4],['foundation',4],['story-mistook',4]],
