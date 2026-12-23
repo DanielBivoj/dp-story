@@ -13,3 +13,7 @@ if(/(^|\.)danielpaulus\.net$/.test(location.hostname)) document.querySelectorAll
 });
 document.addEventListener('submit',e=>{const f=e.target; if(!f.dataset.form) return; e.preventDefault();
   f.querySelector('[role=status]').textContent='Preview: the live form works only on danielpaulus.net, so nothing was sent.'});
+/* Formuláře se donačítají a posouvají stránku: odkaz na #letter, #guidance nebo #courses se proto dorovná. */
+(()=>{const cil=/^#(letter|guidance|courses)$/.test(location.hash)&&document.querySelector(location.hash); if(!cil||!window.ResizeObserver) return;
+  const o=new ResizeObserver(()=>cil.scrollIntoView({behavior:'instant',block:'start'})), konec=()=>o.disconnect();
+  o.observe(document.body); ['wheel','touchstart','keydown','pointerdown'].forEach(u=>addEventListener(u,konec,{once:true,passive:true})); setTimeout(konec,8000)})();
