@@ -10,7 +10,7 @@ for x in ['index.html','works.js','forms.js','video.js']: shutil.copy(S+x,C+x)
 GA="""<script async src="https://www.googletagmanager.com/gtag/js?id=G-J0RJJCLHWP"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J0RJJCLHWP');
 /* vlastní události výstavy posílá stránka přes dataLayer.push({event:...}); tady se předají do GA4 */
-(function(){var p=dataLayer.push;dataLayer.push=function(){var o=arguments[0];if(o&&typeof o.event==='string'&&/^explore_/.test(o.event)){var d={};for(var k in o)if(k!=='event')d[k]=o[k];gtag('event',o.event,d);return dataLayer.length}return p.apply(dataLayer,arguments)}})();</script>
+(function(){var p=dataLayer.push;dataLayer.push=function(){var o=arguments[0];if(o&&typeof o.event==='string'&&/^explore_/.test(o.event)){var d={};for(var k in o)if(k!=='event')d[k]=o[k];d.content_type='explore';d.content_id=String(o.work||(o.story?o.story+':'+o.akce:'')||'').slice(0,100);gtag('event',o.event,d);return dataLayer.length}return p.apply(dataLayer,arguments)}})();</script>
 """
 urls=[]
 for f in glob.glob(C+'**/*.html',recursive=True):

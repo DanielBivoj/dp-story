@@ -170,7 +170,7 @@ function draw(){for(const i of ['s-form','s-th','s-min']){const e=$(i);e.previou
  $('mriz').innerHTML=l.length?l.map(w=>card(w,4)).join(''):`<p class="nic">${onlyKept?'You have not saved anything yet. Tap the heart on any work and you will find it here, in this browser.':'Try a different theme, or give yourself a little more time.'}</p>`}
 const reset=()=>{for(const i of ['s-form','s-th','q'])$(i).value='';$('s-min').value='0';onlyKept=false;draw()};
 for(const i of ['s-form','s-th','s-min']) $(i).addEventListener('change',()=>{onlyKept=false;draw();ga('sentence',[$('s-form').value,$('s-th').value,$('s-min').value].join('|'))});
-$('q').addEventListener('input',()=>{onlyKept=false;draw()});
+let casH;$('q').addEventListener('input',()=>{onlyKept=false;draw();clearTimeout(casH);casH=setTimeout(()=>{if($('q').value.trim().length>2)ga('search',pick().length?'found':'none')},1500)});
 $('all').onclick=()=>{reset();scrollTo({top:0})}; $('kept').onclick=()=>{const k=!onlyKept;reset();onlyKept=k;draw()};
 let last=''; const X='<button class="x" aria-label="Close">×</button>';
 $('dlg').addEventListener('close',()=>{$('dlg').querySelector('iframe')?.remove()});
@@ -180,9 +180,9 @@ function open_(w){const d=$('dlg'),ph=w.form==='photo';d.className=ph?'foto':w.y
  :`<div class="t"><h2 id="dlg-h">${w.t}</h2>${w.text?w.text.map((p,i)=>`<p${i===w.text.length-1&&p.endsWith('?')?' class="q"':''}>${p}</p>`).join(''):`<p>${w.s||''}</p><p class="ui">${meta(w)}</p>`}${w.url?`<a class="btn" href="${w.url}">Open</a><button class="btn" data-next>Show me another</button>`:`<button class="btn" data-s="${w.id}">Share</button>`}</div>`);
  if(!d.open)d.showModal(); d.scrollTop=0; ga('open',w.id)}
 function surprise(){const l=WORKS.filter(w=>w.id!==last), w=l[Math.floor(Math.random()*l.length)]; last=w.id; open_(w)}
-$('surprise').onclick=surprise;
+$('surprise').onclick=()=>{ga('surprise','button');surprise()};
 document.addEventListener('click',e=>{const t=e.target; const h=t.closest('[data-h]');
- if(h){const i=h.dataset.h;kept.has(i)?kept.delete(i):kept.add(i);save();document.querySelectorAll(`[data-h="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',kept.has(i)));if(onlyKept)draw();else{$('kept').hidden=!kept.size;$('kept').textContent='Saved ('+kept.size+')'}ga('keep',i);return}
+ if(h){const i=h.dataset.h;kept.has(i)?kept.delete(i):kept.add(i);save();document.querySelectorAll(`[data-h="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',kept.has(i)));if(onlyKept)draw();else{$('kept').hidden=!kept.size;$('kept').textContent='Saved ('+kept.size+')'}ga(kept.has(i)?'keep':'unkeep',i);return}
  const s=t.closest('[data-s]'); if(s){const w=by[s.dataset.s],u=link(w),ok=()=>{hlaska('Link copied')};ga('share',w.id);
   const copy=()=>navigator.clipboard?navigator.clipboard.writeText(u).then(ok,()=>hlaska(u)):hlaska(u);
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:w.t,url:u}).catch(x=>{if(x.name!=='AbortError')copy()});else copy();return}
