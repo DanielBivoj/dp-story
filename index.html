@@ -120,7 +120,7 @@ a{color:inherit}button,select,input,textarea{font:inherit;color:inherit}button{c
 dialog{border:0;padding:0;max-width:min(680px,calc(100vw - 28px));width:100%;max-height:calc(100dvh - 28px);background:var(--paper);color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:rgba(20,18,15,.86)}dialog.foto{max-width:min(1200px,calc(100vw - 28px));background:var(--dark);color:#EDE8DF;width:fit-content}
 dialog .t{padding:clamp(26px,6vw,60px)}dialog h2{font-size:30px;line-height:38.4px;margin:0 40px 24px 0}dialog p{font-size:20px;line-height:33px;margin-bottom:.85em}dialog p.q{font:italic 400 24px/1.4 'Playfair Display',serif;margin:1.1em 0 1.3em;color:var(--gold)}
-dialog.foto img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 130px);margin:auto}dialog.foto .t{padding:16px 22px 20px}dialog.foto h2{font-size:22px;font-style:italic;margin:0}dialog.foto p{font-size:16px;margin:0}
+dialog.foto img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 130px);margin:auto}dialog.foto .t{padding:16px 22px 20px}dialog.foto h2{font-size:22px;font-style:italic;margin:0}dialog.foto p{font-size:16px;margin:0}dialog.foto .li{margin-top:12px}dialog.foto .li .btn{background:none;color:inherit;border:1px solid #6b7372;margin-bottom:0}
 .x{position:sticky;float:right;top:8px;right:8px;margin:8px 8px 0 0;width:44px;height:44px;font:400 30px/1 'Source Sans 3',sans-serif;z-index:3;background:var(--paper)}.foto .x{background:var(--dark)}
 .yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;overflow:hidden;background:#1C1A17;color:#fff;text-decoration:none}.yt img{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.6,.3,1)}.yt:hover img{transform:scale(1.02)}.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,14,.05) 40%,rgba(18,16,14,.72))}
 .yt i{position:absolute;z-index:1;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:#F2EFEA;transition:background .2s}.yt:hover i{background:#D3A166}.yt i::after{content:"";position:absolute;left:33px;top:25px;border:solid transparent;border-width:17px 0 17px 27px;border-left-color:#22252A}
@@ -139,7 +139,7 @@ dialog .btn{min-height:44px;margin:0 8px 8px 0}
 {
 const $=i=>document.getElementById(i), by=Object.fromEntries(WORKS.map(w=>[w.id,w]));
 const time=w=>w.form==='photo'?'':w.min===1?'1 min':w.min>59?'1 h '+(w.min-60)+' min':w.min+' min';
-const meta=w=>FORMS[w.form][1]+(time(w)?', '+time(w):'');
+const meta=w=>w.set?(w.set.length+1)+' photographs':FORMS[w.form][1]+(time(w)?', '+time(w):'');
 let kept=new Set(); try{kept=new Set(JSON.parse(localStorage.getItem('dp-explore-kept')||'[]').filter(i=>by[i]))}catch(e){}
 const ga=(n,w)=>{(window.dataLayer=window.dataLayer||[]).push({event:'explore_'+n,work:w})};
 $('s-form').innerHTML='<option value="">something</option>'+Object.entries(FORMS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
@@ -176,10 +176,15 @@ $('all').onclick=()=>{reset();scrollTo({top:0})}; $('kept').onclick=()=>{const k
 let last=''; const X='<button class="x" aria-label="Close">×</button>';
 $('dlg').addEventListener('close',()=>{$('dlg').querySelector('iframe')?.remove()});
 const link=w=>w.url?new URL(w.url,location.href).href:location.href.split('#')[0]+'#'+w.id;
+/* série fotografií (works.js pole set): listování tlačítky, šipkami a prstem */
+let serie=[],kde=0;
+const list=k=>{const n=serie.length;if(!n)return;kde=(k+n)%n;const im=$('dlg').querySelector('img');im.src='assets/'+serie[kde][0]+'.webp';im.alt=serie[kde][1];$('dlg').querySelector('[data-kolik]').textContent=(kde+1)+' of '+n;for(const j of [1,-1])new Image().src='assets/'+serie[(kde+j+n)%n][0]+'.webp'};
+$('dlg').addEventListener('keydown',e=>{if(serie.length&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))list(kde+(e.key==='ArrowRight'?1:-1))});
+let prst=0;$('dlg').addEventListener('touchstart',e=>{prst=e.touches[0].clientX},{passive:true});$('dlg').addEventListener('touchend',e=>{const r=e.changedTouches[0].clientX-prst;if(serie.length&&Math.abs(r)>50)list(kde+(r<0?1:-1))});
 function open_(w){const d=$('dlg'),ph=w.form==='photo';d.className=ph?'foto':w.yt?'vid':'';
- d.innerHTML=(w.yt?'':X)+(w.yt?`<a class="yt" data-yt="${w.yt}" data-nazev="${w.t}" href="https://www.youtube.com/watch?v=${w.yt}"><img src="assets/${w.img}.webp" alt=""><i></i><span>Play, ${time(w)}</span></a>${X}<div class="t"><h2 id="dlg-h">${w.t}</h2><p>${w.s}</p><span class="srd"><button class="btn" data-h="${w.id}" data-l="Save for later: ${w.t}" aria-label="Save for later: ${w.t}" aria-pressed="${kept.has(w.id)}">${heart}Save<span class="n">${Hearts.n(w.id)}</span></button><button class="btn" data-s="${w.id}">Share</button></span></div>`:ph?`<img src="assets/${w.img}.webp" alt="${w.t}"><div class="t"><h2 id="dlg-h">${w.t}</h2><p>${w.s}</p></div>`
+ d.innerHTML=(w.yt?'':X)+(w.yt?`<a class="yt" data-yt="${w.yt}" data-nazev="${w.t}" href="https://www.youtube.com/watch?v=${w.yt}"><img src="assets/${w.img}.webp" alt=""><i></i><span>Play, ${time(w)}</span></a>${X}<div class="t"><h2 id="dlg-h">${w.t}</h2><p>${w.s}</p><span class="srd"><button class="btn" data-h="${w.id}" data-l="Save for later: ${w.t}" aria-label="Save for later: ${w.t}" aria-pressed="${kept.has(w.id)}">${heart}Save<span class="n">${Hearts.n(w.id)}</span></button><button class="btn" data-s="${w.id}">Share</button></span></div>`:ph?`<img src="assets/${w.img}.webp" alt="${w.alt||w.t}"><div class="t"><h2 id="dlg-h">${w.t}</h2><p>${w.s}${w.set?'. <span data-kolik></span>':''}</p>${w.set?'<div class="li"><button class="btn" data-li="-1">Previous</button><button class="btn" data-li="1">Next</button></div>':''}</div>`
  :`<div class="t"><h2 id="dlg-h">${w.t}</h2>${w.text?w.text.map((p,i)=>`<p${i===w.text.length-1&&p.endsWith('?')?' class="q"':''}>${p}</p>`).join(''):`<p>${w.s||''}</p><p class="ui">${meta(w)}</p>`}${w.url?`<a class="btn" href="${w.url}">Open</a><button class="btn" data-next>Show me another</button>`:`<span class="srd"><button class="btn" data-h="${w.id}" data-l="Save for later: ${w.t}" aria-label="Save for later: ${w.t}" aria-pressed="${kept.has(w.id)}">${heart}Save<span class="n">${Hearts.n(w.id)}</span></button><button class="btn" data-s="${w.id}">Share</button></span>`}</div>`);
- if(!d.open)d.showModal(); d.scrollTop=0; ga('open',w.id)}
+ serie=ph&&w.set?[[w.img,w.alt],...w.set]:[]; if(serie.length)list(0); if(!d.open)d.showModal(); d.scrollTop=0; ga('open',w.id)}
 function surprise(){const l=WORKS.filter(w=>w.id!==last), w=l[Math.floor(Math.random()*l.length)]; last=w.id; open_(w)}
 $('surprise').onclick=()=>{ga('surprise','button');surprise()};
 document.addEventListener('click',e=>{const t=e.target; const h=t.closest('[data-h]');
@@ -189,6 +194,7 @@ document.addEventListener('click',e=>{const t=e.target; const h=t.closest('[data
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:w.t,url:u}).catch(x=>{if(x.name!=='AbortError')copy()});else copy();return}
  const c=t.closest('[data-t]'); if(c){reset();$('s-th').value=c.dataset.t;draw();$('vysledek').scrollIntoView();$('nadpis').focus({preventScroll:true});return}
  const o=t.closest('[data-w]'); if(o){const w=by[o.dataset.w]; if(!w.url){e.preventDefault();open_(w)}else ga('open',w.id);return}
+ const li=t.closest('[data-li]'); if(li)return list(kde+ +li.dataset.li);
  if(t.closest('.x')||t===$('dlg'))return $('dlg').close();
  if(t.closest('[data-next]'))return surprise()});
 let cas; const hlaska=x=>{const o=$('hl');($('dlg').open?$('dlg'):document.body).append(o);o.textContent=x;o.hidden=false;clearTimeout(cas);cas=setTimeout(()=>o.hidden=true,2600)};

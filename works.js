@@ -3,6 +3,7 @@
 const THEMES={midlife:['the second half of life','second half of life'],inner:['Jung and the inner life','inner life'],yoga:['yoga and meditation','yoga and meditation'],myth:['myth and symbol','myth and symbol'],together:['how we live together','living together'],attention:['attention and beauty','attention and beauty']};
 const FORMS={story:['a story','Story'],essay:['an essay','Essay'],short:['a short text','Short text'],video:['a video','Video'],practice:['a practice','Practice'],photo:['a photograph','Photograph']};
 const WORKS=[
+{id:'leaves',form:'photo',t:'Leaves',s:'Costa Rica, December 2026',th:['attention'],min:1,img:'leaves-1',alt:'A dark leaf with red veins, close up',date:'2026-12-24',set:[['leaves-2','A dark green leaf with pale veins'],['leaves-3','A green leaf with yellow veins and dark spots'],['leaves-4','The red, fibrous sheath of a palm leaf lying in grass']]},
 {id:'water-to-wine',form:'story',t:'Before the Water Turns to Wine',s:'What happened once Christmas was over? On time, effort and grace.',th:['myth','midlife'],min:6,img:'dawn',pos:'75% 80%',url:'water-to-wine/index.html',date:'2027-01-01'},
 {id:'green-knight',form:'story',t:'The Green Knight',s:'Gawain makes two promises and can keep only one of them.',th:['myth','inner'],min:12,img:'knight',pos:'50% 20%',url:'green-knight/index.html',size:'big',date:'2026-12-23'},
 {id:'christmas',form:'essay',t:'Christmas and the Birth of Light',s:'What an icon of the Nativity can tell us at the darkest time of the year.',th:['myth'],min:10,img:'nativity',pos:'60% 42%',url:'essays/christmas-and-the-birth-of-light/index.html',size:'tall',date:'2026-12-19'},
@@ -35,12 +36,13 @@ const WORKS=[
 const COLLECTION=[['water-to-wine',5],['christmas',4],['good',3]];
 /* Výběr po řádcích, každý řádek dává dohromady 12 */
 const ROWS=[
+[['leaves',8],['responsibility',4]],
 [['one-inner-world',7],['jung-yoga',5]],
 [['shadow-work',7],['complex',5]],
 [['unlived',5],['direction',7]],
-[['clouds',8],['responsibility',4]],
+[['clouds',8],['story-mistook',4]],
 [['crisis',5],['no-opinion',7]],
-[['birds',4],['foundation',4],['story-mistook',4]],
+[['birds',5],['foundation',7]],
 [['hamsa',4],['body-scan',4],['om',4]],
 [['abracadabra',4],['heliconia',4],['dog',4]],
 [['diversity',4],['what-is-yoga',4],['beyond-asana',4]]
