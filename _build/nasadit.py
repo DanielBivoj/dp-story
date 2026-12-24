@@ -6,7 +6,7 @@ shutil.rmtree(C,ignore_errors=True); os.makedirs(C)
 SKRYTE={'water-to-wine':'water-to-wine'}
 for x in ['assets','green-knight','essays','water-to-wine']:
   if x not in SKRYTE.values(): shutil.copytree(S+x,C+x)
-for x in ['index.html','works.js','forms.js','video.js']: shutil.copy(S+x,C+x)
+for x in ['index.html','works.js','forms.js','video.js','hearts.js']: shutil.copy(S+x,C+x)
 GA="""<script async src="https://www.googletagmanager.com/gtag/js?id=G-J0RJJCLHWP"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-J0RJJCLHWP');
 /* vlastní události výstavy posílá stránka přes dataLayer.push({event:...}); tady se předají do GA4 */
@@ -33,10 +33,11 @@ open(C+'_headers','w').write('/assets/*\n  Cache-Control: public, max-age=604800
 open(C+'robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {D}sitemap.xml\n')
 open(C+'sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{u}</loc><lastmod>2026-12-23</lastmod></url>\n' for u in sorted(urls))+'</urlset>\n')
 open(C+'404.html','w',encoding='utf8').write('<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><title>Page not found | Daniel Paulus</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/fonts.css"></head><body style="margin:0;background:#F2EFEA;color:#22252A;font:20px/1.5 \'EB Garamond\',serif;padding:12vh 6vw"><h1 style="font:400 48px \'Playfair Display\',serif">This page is not here</h1><p>It may have moved. <a href="/" style="color:#9A6B33">Go to Explore</a></p></body></html>')
+shutil.copytree(S+'functions','/home/claude/dp-story/functions',dirs_exist_ok=True)
 open('/home/claude/dp-story/_redirects','w').write('/explore/* https://explore.danielpaulus.net/:splat 301\n/explore https://explore.danielpaulus.net/ 301\n')
 # skripty s otiskem obsahu, aby si prohlížeč nedržel starou verzi
 import hashlib
-for x in ['works.js','forms.js','video.js','assets/web.css']:
+for x in ['works.js','forms.js','video.js','hearts.js','assets/web.css']:
     h=hashlib.md5(open(C+x,'rb').read()).hexdigest()[:8]
     for f in glob.glob(C+'**/*.html',recursive=True):
         s=open(f,encoding='utf8').read(); n=re.sub(r'((?:src|href)="(?:\.\./)*'+re.escape(x)+r')"',r'\1?'+h+'"',s)

@@ -79,6 +79,8 @@ for f,(i,d) in E.items():
 <div class="tx">
 {chr(10).join(o)}
 </div>
+<style>.srd{{margin:36px 0 0;font-size:15px}}.srd .btn{{gap:8px}}.srd svg{{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}}.srd [aria-pressed=true] svg{{fill:var(--zl);stroke:var(--zl)}}.srd .n:empty{{display:none}}</style>
+<p class="srd ui"><button class="btn" type="button" data-h="{w['id']}" data-l="Save for later: {a(w['t'])}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.4c0 6.2-8.5 11.3-8.5 11.3Z"/></svg>Save for later<span class="n"></span></button></p>
 {vid}
 {z}
 <p class="ved">If you would like to work on this one to one, read about <a href="https://www.danielpaulus.net/work">individual guidance</a>.</p></article>
@@ -89,6 +91,7 @@ for f,(i,d) in E.items():
 <section class="dal w"><h2>Read next</h2><div class="dv">{kar}</div><p class="zp"><a href="../../index.html">Back to Explore</a></p></section>
 </main>
 {pata}
+<script src="../../hearts.js"></script>
 <script src="../../forms.js"></script>
 <script src="../../video.js"></script>
 </body>
