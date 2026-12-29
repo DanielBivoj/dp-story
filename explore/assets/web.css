@@ -13,3 +13,9 @@
 .top.open nav{display:flex}.top.open button i{opacity:0}.top.open button::before{transform:translateY(10px) rotate(45deg)}.top.open button::after{transform:translateY(-10px) rotate(-45deg)}
 .pata{padding:22px 20px 14px}.pata>img{width:220px;margin-bottom:8px}.pata .pod{margin-bottom:24px}.pata>div{grid-template-columns:1fr;gap:22px}.pata b{font-size:20px;margin-bottom:10px}.pata a{font-size:15px;line-height:26px}}
 .top :focus-visible,.pata :focus-visible{outline:2px solid #B7844E;outline-offset:3px}
+
+/* Explore menu */
+.top .dd{position:relative;display:flex;align-items:center}.top .dd>a{padding-right:2px}.top .ddb{display:block;width:24px;height:44px;margin:0}.top .ddb::after{display:none}.top .ddb::before{top:17px;left:7px;width:7px;height:7px;border:solid #B7844E;border-width:0 1.6px 1.6px 0;border-radius:0;background:none;transform:rotate(45deg)}
+.top .ddm{display:none;position:absolute;left:-18px;top:100%;min-width:176px;padding:8px 18px 12px;background:#F2EFEA;box-shadow:0 10px 24px rgba(28,26,23,.14);flex-direction:column}.top .ddm a{padding:8px 0;white-space:nowrap}
+@media(min-width:768px){.top .dd:hover .ddm,.top .dd:focus-within .ddm,.top .dd.on .ddm{display:flex}}
+@media(max-width:767px){.top nav{width:190px}.top .dd{flex-wrap:wrap}.top.open .ddb::before,.top .ddb::before{transform:rotate(45deg)}.top .ddb{width:44px;height:36px;z-index:0}.top .ddb::before{left:14px;top:11px}.top .dd.on .ddm{display:flex;position:static;width:100%;box-shadow:none;padding:0 0 6px 14px;min-width:0}.top nav .ddm a{font-size:17px;line-height:26px;padding:6px 0}}

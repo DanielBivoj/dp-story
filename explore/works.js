@@ -1,8 +1,22 @@
 /* Katalog Explore. Nové dílo = nový řádek nahoru do WORKS. */
 
 const THEMES={midlife:['the second half of life','second half of life'],inner:['Jung and the inner life','inner life'],yoga:['yoga and meditation','yoga and meditation'],myth:['myth and symbol','myth and symbol'],together:['how we live together','living together'],attention:['attention and beauty','attention and beauty']};
-const FORMS={story:['a story','Story'],essay:['an essay','Essay'],short:['a short text','Short text'],video:['a video','Video'],practice:['a practice','Practice'],photo:['a photograph','Photograph']};
+const FORMS={story:['a story','Story'],essay:['an essay','Essay'],visual:['a visual essay','Visual essay'],short:['a short text','Short text'],video:['a video','Video'],practice:['a practice','Practice'],photo:['a photograph','Photograph']};
 const WORKS=[
+{id:'symbol',form:"essay",t:"The Symbol Joins, the Devil Divides",s:"We can explain the smallest detail and still miss the whole.",th:["myth", "inner"],min:4,pos:"50% 50%",alt:"Two golden birds facing each other on a dark panel split by a crack",img:"symbol",url:"texts/symbol/",date:"2026-12-29"},
+{id:'lizard',form:"visual",t:"The Lizard in the Fire",s:"A father warned his son that he would die if he lay down beside a girl. And he was right.",th:["myth", "together"],min:2,pos:"50% 50%",alt:"Watercolour. Two lizards on pale vellum",img:"lizard",url:"texts/lizard/",date:"2026-12-29"},
+{id:'four-oclock',form:"short",t:"At Four O’Clock the Jackets Came Off",s:"In Australia I saw for the first time that work can matter without being the centre of your life.",th:["midlife"],min:1,pos:"30% 60%",alt:"A surfboard leaning against a driftwood log on an empty beach, waves behind it",img:"four-oclock",url:"texts/four-oclock/",date:"2026-12-29"},
+{id:'jung-stones',form:"short",t:"Jung and the Stones",s:"When Jung didn’t know how to go on, he went out after lunch and built things out of stones.",th:["inner", "midlife"],min:2,pos:"50% 50%",alt:"A river in the jungle running between large moss-covered stones",img:"jung-stones",url:"texts/jung-stones/",date:"2026-12-29"},
+{id:'when-play',form:"short",t:"When Will We Start to Play?",s:"Two engravings by William Blake and a question for this evening.",th:["attention"],min:1,pos:"50% 40%",alt:"Detail of an engraving. A lute, a harp and wind instruments hang in the tree above Job and his wife",img:"when-play",url:"texts/when-play/",date:"2026-12-29",label:"A curator’s note"},
+{id:'seven-days',form:"visual",t:"Seven Days of Silence",s:"What Job’s friends were able to do before they spoke.",th:["together", "myth"],min:2,pos:"50% 45%",alt:"Engraving. Job raises his arms to the sky while his wife and friends crouch on the ground beside him, heads bowed",img:"seven-days",url:"texts/seven-days/",date:"2026-12-29"},
+{id:'blaming-job',form:"essay",t:"Why We Look for Fault in the One Who Suffers",s:"When I explain to someone why misfortune has struck them, I am often mainly reassuring myself.",th:["together", "inner"],min:6,pos:"50% 45%",alt:"Engraving. Three friends point with outstretched arms at the kneeling Job, his wife kneeling beside him",img:"blaming-job",url:"texts/blaming-job/",date:"2026-12-29"},
+{id:'disobey',form:"essay",t:"When Should We Disobey Our Parents?",s:"The first step into a life of our own often makes us feel like traitors.",th:["together", "midlife"],min:4,pos:"50% 50%",alt:"Painting. A path leads through an open wooden gate, past a dead tree",img:"disobey",url:"texts/disobey/",date:"2026-12-29"},
+{id:'father',form:"essay",t:"The Father We Did Not Get",s:"The men I looked up to disappointed me in the end. Then I understood why.",th:["together", "inner"],min:3,pos:"50% 50%",alt:"Black and white photograph of an open palm with deep lines",img:"father",url:"texts/father/",date:"2026-12-29"},
+{id:'grandfather',form:"short",t:"The Grandfather and the Ocean",s:"A family had a fifteen-year-old boy’s hair cut against his will. His grandfather understood at once and took him to the ocean.",th:["together"],min:1,pos:"50% 70%",alt:"The ocean after sunset, a few small figures and a dog at the water’s edge",img:"grandfather",url:"texts/grandfather/",date:"2026-12-29"},
+{id:'strength',form:"essay",t:"What Does a Man Do with His Strength?",s:"On a bus, a stranger kicked my seat and swore at me. My son was asleep beside me.",th:["together"],min:3,pos:"50% 50%",alt:"Black and white photograph. A seated man rests his forearms on his knees, hands loosely folded",img:"strength",url:"texts/strength/",date:"2026-12-29"},
+{id:'ganesha',form:"essay",t:"Why Does Ganesha Have an Elephant’s Head?",s:"A story about a boy who guarded a door and did exactly as he was told.",th:["myth", "yoga"],min:3,pos:"50% 50%",alt:"An elephant’s eye close up, dark wrinkled skin in golden light",img:"ganesha",url:"texts/ganesha/",date:"2026-12-29"},
+{id:'bowl-of-rice',form:"visual",t:"A Bowl of Rice",s:"The god of wealth invited a guest to dinner whom nobody could fill.",th:["myth", "yoga"],min:2,pos:"50% 60%",alt:"A heap of gold coins in a ray of light",img:"bowl-of-rice",url:"texts/bowl-of-rice/",date:"2026-12-29"},
+{id:'boundary-wall',form:"short",t:"A Boundary or a Wall?",s:"What do you guard behind your threshold, where nobody may enter?",th:["inner", "together"],min:1,pos:"50% 50%",alt:"A garden path leads to an open white gate, flowers in bloom all around",img:"boundary-wall",url:"texts/boundary-wall/",date:"2026-12-29"},
 {id:'leaves',form:'photo',t:'Up Close',q:'“Nature will bear the closest inspection. She invites us to lay our eye level with her smallest leaf…”',by:'Henry David Thoreau',s:'Costa Rica, December 2026',th:['attention'],min:1,img:'pattern-1',alt:'A palm frond, narrow leaflets branching evenly from its spine',date:'2026-12-24',set:[['pattern-2','A green leaf, smaller veins branching from the midrib'],['pattern-3','A dark leaf with red veins, close up'],['pattern-4','A green leaf with a dense net of yellow veins and dark spots']]},
 {id:'green-knight',form:'story',t:'The Green Knight',s:'Gawain makes two promises and can keep only one of them.',th:['myth','inner'],min:12,img:'knight',pos:'50% 20%',url:'green-knight/',size:'big',date:'2026-12-23'},
 {id:'christmas',form:'essay',t:'Christmas and the Birth of Light',s:'What an icon of the Nativity can tell us at the darkest time of the year.',th:['myth'],min:10,img:'nativity',pos:'60% 42%',url:'essays/christmas-and-the-birth-of-light/',size:'tall',date:'2026-12-19'},
@@ -35,10 +49,15 @@ const WORKS=[
 const COLLECTION=[['christmas',7],['good',5]];
 /* Výběr po řádcích, každý řádek dává dohromady 12 */
 const ROWS=[
+[["jung-stones", 5], ["blaming-job", 7]],
 [['leaves',8],['responsibility',4]],
+[["ganesha", 7], ["grandfather", 5]],
 [['one-inner-world',7],['jung-yoga',5]],
+[["father", 5], ["bowl-of-rice", 7]],
 [['shadow-work',7],['complex',5]],
+[["strength", 7], ["disobey", 5]],
 [['unlived',5],['direction',7]],
+[["seven-days", 4], ["boundary-wall", 4], ["when-play", 4]],
 [['clouds',8],['story-mistook',4]],
 [['crisis',5],['no-opinion',7]],
 [['birds',5],['foundation',7]],
@@ -46,6 +65,8 @@ const ROWS=[
 [['abracadabra',4],['heliconia',4],['dog',4]],
 [['diversity',4],['what-is-yoga',4],['beyond-asana',4]]
 ];
+/* New in Explore, three tiles on the home page */
+const NEWS=[["symbol", 4], ["lizard", 4], ["four-oclock", 4]];
 const PATHS=[
 {q:'What used to work has stopped working',img:'assets/profile.webp',pos:'50% 22%',ids:['crisis','unlived','direction']},
 {q:'I know Jung and I know yoga, but I can’t connect them',img:'assets/chladni.webp',pos:'50% 50%',ids:['one-inner-world','jung-yoga','foundation']},
