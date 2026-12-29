@@ -49,6 +49,7 @@ const WORKS=[
 const COLLECTION=[['christmas',7],['good',5]];
 /* Výběr po řádcích, každý řádek dává dohromady 12 */
 const ROWS=[
+[["symbol", 4], ["lizard", 4], ["four-oclock", 4]],
 [["jung-stones", 5], ["blaming-job", 7]],
 [['leaves',8],['responsibility',4]],
 [["ganesha", 7], ["grandfather", 5]],
@@ -65,8 +66,22 @@ const ROWS=[
 [['abracadabra',4],['heliconia',4],['dog',4]],
 [['diversity',4],['what-is-yoga',4],['beyond-asana',4]]
 ];
-/* New in Explore, three tiles on the home page */
-const NEWS=[["symbol", 4], ["lizard", 4], ["four-oclock", 4]];
+/* Hlavní kolekce na úvodní stránce se střídá sama po 14 dnech v tomto pořadí, od 1. 12. do 6. 1. jsou vždy Vánoce.
+   [složka kolekce, hlavní text, [další dva s šířkou z 12]] Barvu, název a větu si stránka bere z dlaždice kolekce. */
+const ROTATION=[
+['what-does-it-mean-to-live-well','blaming-job',[['four-oclock',7],['when-play',5]]],
+['the-symbolic-life','ganesha',[['symbol',7],['bowl-of-rice',5]]],
+['the-second-half-of-life','unlived',[['jung-stones',5],['direction',7]]],
+['becoming-a-man','disobey',[['father',5],['strength',7]]],
+['the-art-of-ordinary-life','birds',[['heliconia',5],['responsibility',7]]],
+['how-to-live-together-when-we-disagree','no-opinion',[['abracadabra',7],['diversity',5]]]
+];
+/* Nová kolekce může mít přednost: ['složka','2027-03-31'], jinak null */
+const PIN=null;
+/* Práce s datem v budoucnu se na stránce objeví sama až v ten den. */
+const den=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const DNES=den(new Date());
+for(let i=WORKS.length;i--;)if(WORKS[i].date>DNES)WORKS.splice(i,1);
 const PATHS=[
 {q:'What used to work has stopped working',img:'assets/profile.webp',pos:'50% 22%',ids:['crisis','unlived','direction']},
 {q:'I know Jung and I know yoga, but I can’t connect them',img:'assets/chladni.webp',pos:'50% 50%',ids:['one-inner-world','jung-yoga','foundation']},
